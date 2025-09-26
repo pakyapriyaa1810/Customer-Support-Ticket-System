@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.Ticket;
@@ -52,5 +54,25 @@ public class TicketService {
             return ticketRepository.save(ticket);
         }
         return null;
+    }
+    
+    public Page<Ticket> getTickets(String title, String status, Pageable pageable) {
+        if (pageable == null) {
+            throw new IllegalArgumentException("Pageable cannot be null");
+        }
+        
+        // Handle null parameters
+        title = title != null ? title.trim() : "";
+        status = status != null ? status.trim() : "";
+        
+        if (!title.isEmpty() && !status.isEmpty()) {
+            return ticketRepository.findByTitleContainingAndStatus(title, status, pageable);
+        } else if (!title.isEmpty()) {
+            return ticketRepository.findByTitleContaining(title, pageable);
+        } else if (!status.isEmpty()) {
+            return ticketRepository.findByStatus(status, pageable);
+        } else {
+            return ticketRepository.findAll(pageable);
+        }
     }
 }

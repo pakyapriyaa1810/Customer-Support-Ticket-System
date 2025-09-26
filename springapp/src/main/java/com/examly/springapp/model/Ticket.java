@@ -12,7 +12,7 @@ public class Ticket {
     private String title;
     private String category;
     private String description;
-    private String status = "OPEN";
+    private String status;
     
     @ElementCollection
     private List<String> comments = new ArrayList<>();

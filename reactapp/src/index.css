@@ -1,0 +1,34 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Flex layout for footer to stay at bottom */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main takes remaining space */
+.main-content {
+  flex: 1;
+  padding: 40px 20px;
+  background-color: #fff;
+}
+
+/* Optional: Make footer obvious */
+.support-footer {
+  background-color: #1e1f2f;
+  color: #bbb;
+  text-align: center;
+  padding: 20px;
+}
