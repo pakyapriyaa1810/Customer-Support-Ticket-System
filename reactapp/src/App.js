@@ -8,7 +8,6 @@ import TicketList from "./components/TicketList";
 import Footer from "./components/Footer";
 
 import { getTickets } from "./api";
-
 const App = () => {
   const [tickets, setTickets] = useState([]);
 
