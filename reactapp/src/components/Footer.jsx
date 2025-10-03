@@ -1,16 +1,11 @@
 import React from "react";
 
-const Footer = () => {
+function Footer() {
   return (
     <footer className="footer">
-      <p>
-        © {new Date().getFullYear()} Customer Support Ticket System. All rights reserved.
-      </p>
-      <p>
-        Built with React and Standard CSS for efficient support.
-      </p>
+      <p>© {new Date().getFullYear()} Customer Support Ticket System. All rights reserved.</p>
     </footer>
   );
-};
+}
 
 export default Footer;

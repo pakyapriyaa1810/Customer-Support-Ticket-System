@@ -1,53 +1,30 @@
-import React, { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom"; // Ensure imports are here
-
-import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import TicketForm from "./components/TicketForm";
-import TicketList from "./components/TicketList";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Home from "./components/Home";
+import Tickets from "./components/Tickets";
+import KnowledgeBase from "./components/KnowledgeBase";
+import Analytics from "./components/Analytics";
+import "./App.css";
 
-import { getTickets } from "./api";
-const App = () => {
-  const [tickets, setTickets] = useState([]);
-
-  const fetchTickets = async () => {
-    try {
-      const data = await getTickets();
-      setTickets(data);
-    } catch (error) {
-      console.error("Error fetching tickets:", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchTickets();
-  }, []);
-
+function App() {
   return (
-    <BrowserRouter>
-      {/* Use main CSS class for overall layout */}
-      <div className="app-container"> 
-        <Navbar />
-
+    <Router>
+      <div className="app-container">
+        <Header />
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route
-              path="/tickets"
-              element={<TicketList tickets={tickets} refresh={fetchTickets} />}
-            />
-            <Route
-              path="/new"
-              element={<TicketForm onTicketCreated={fetchTickets} />}
-            />
+            <Route path="/tickets" element={<Tickets />} />
+            <Route path="/knowledge-base" element={<KnowledgeBase />} />
+            <Route path="/analytics" element={<Analytics />} />
           </Routes>
         </main>
-
         <Footer />
       </div>
-    </BrowserRouter>
+    </Router>
   );
-};
+}
 
 export default App;

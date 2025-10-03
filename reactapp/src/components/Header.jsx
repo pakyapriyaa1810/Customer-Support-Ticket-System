@@ -1,19 +1,18 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-const Header = () => {
+function Header() {
   return (
     <header className="header">
-        <h1>Customer Support Ticket System</h1>
-        <nav>
-            <ul className="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-        </ul>
-        </nav>
-      
+      <div className="logo">Support System</div>
+      <nav className="navbar">
+        <Link to="/">Home</Link>
+        <Link to="/tickets">Tickets</Link>
+        <Link to="/knowledge-base">Knowledge Base</Link>
+        <Link to="/analytics">Analytics</Link>
+      </nav>
     </header>
   );
-};
+}
 
 export default Header;
