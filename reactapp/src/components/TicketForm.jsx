@@ -14,7 +14,6 @@ const TicketForm = ({ onTicketCreated }) => {
         await createTicket(form);
         setForm({ title: "", category: "", description: "" });
         onTicketCreated();
-        navigate("/tickets"); 
     } catch (error) {
         console.error("Error creating ticket:", error);
         alert("Failed to create ticket.");
@@ -33,7 +32,7 @@ const TicketForm = ({ onTicketCreated }) => {
               name="title"
               value={form.title}
               onChange={handleChange}
-              placeholder="Ticket Title"
+              placeholder="Title"
               className="form-input"
               required
             />
@@ -63,7 +62,7 @@ const TicketForm = ({ onTicketCreated }) => {
           type="submit"
           className="form-submit-button"
         >
-          Submit Ticket
+          Submit
         </button>
       </form>
     </div>
