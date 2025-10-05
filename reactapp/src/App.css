@@ -1,91 +1,151 @@
+
+
+:root{
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-600: #1f4ed8;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 20px rgba(37,99,235,0.08);
+  --radius: 10px;
+  --max-width: 1200px;
+  --nav-width: 260px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f7f9fc;
-  color: #333;
+  background: var(--bg);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #004aad;
-  color: #fff;
-  padding: 1rem 2rem;
-}
-
-.logo {
-  font-size: 1.3rem;
-  font-weight: bold;
-}
-
-.navbar a {
-  color: #fff;
-  margin-left: 1.5rem;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.navbar a:hover {
-  text-decoration: underline;
-}
-
-.footer {
-  background: #004aad;
-  color: #fff;
-  text-align: center;
-  padding: 1rem;
-  margin-top: 2rem;
-}
-
-.page {
-  padding: 2rem;
-}
-
-.tickets-container {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1rem;
-}
-
-.ticket-form,
-.ticket-list {
-  flex: 1;
-  background: #fff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.ticket-form form {
+/* App shell */
+.app-shell {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.ticket-form label {
-  margin: 0.5rem 0 0.2rem;
-  font-weight: bold;
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, var(--panel), var(--glass));
+  padding: 14px 28px;
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  box-shadow: 0 1px 0 rgba(2,6,23,0.03);
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.brand .logo {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-600));
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: var(--shadow);
 }
 
-.ticket-form input,
-.ticket-form textarea,
-.ticket-form select {
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  margin-bottom: 1rem;
+.brand .title {
+  display: flex;
+  flex-direction: column;
+}
+.brand .title .name {
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.brand .title .tag {
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.ticket-form button {
-  background: #004aad;
-  color: white;
-  padding: 0.7rem;
+/* header actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header .search {
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(15,23,42,0.06);
+  width: 380px;
+}
+.header .search input {
   border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background: transparent;
+}
+.header .profile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.username { font-size: 14px; font-weight: 600; color: #0f172a; }
+
+/* layout */
+.app-body {
+  display: flex;
+  gap: 24px;
+  max-width: var(--max-width);
+  margin: 24px auto;
+  width: 100%;
+  padding: 0 20px;
+  flex: 1 1 auto;
 }
 
-.ticket-form button:hover {
-  background: #00337f;
+.sidebar {
+  width: var(--nav-width);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(2,6,23,0.03);
+  height: calc(100vh - 160px);
+  position: sticky;
+  top: 80px;
 }
+.nav-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.nav-list a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav-list a:hover { background: rgba(37,99,235,0.06); color: var(--accent-600); }
+
+
+
+

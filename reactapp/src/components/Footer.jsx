@@ -1,11 +1,10 @@
+// src/components/Footer.js
 import React from "react";
 
-function Footer() {
+export default function Footer() {
   return (
     <footer className="footer">
-      <p>© {new Date().getFullYear()} Customer Support Ticket System. All rights reserved.</p>
+      © {new Date().getFullYear()} SupportSuite • Built for great customer experiences
     </footer>
   );
 }
-
-export default Footer;
