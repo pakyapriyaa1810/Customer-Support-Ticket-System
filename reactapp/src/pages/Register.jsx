@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-export default function Register({ onRegister }) {
+export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -9,65 +9,69 @@ export default function Register({ onRegister }) {
   const navigate = useNavigate();
 
   function validate() {
-    if (!name) return "Name required";
-    if (!email) return "Email required";
-    if (!/\S+@\S+\.\S+/.test(email)) return "Enter valid email";
-    if (!password || password.length < 6) return "Password min 6 chars";
+    if (!name || !email || !password) return "All fields are required.";
+    if (!/\S+@\S+\.\S+/.test(email)) return "Enter a valid email address.";
+    if (password.length < 6) return "Password must be at least 6 characters.";
     return "";
   }
 
   function submit(e) {
     e.preventDefault();
+    setErr("");
     const v = validate();
     if (v) { setErr(v); return; }
-    // demo register
-    localStorage.setItem("css_logged_in", "1");
-    if (onRegister) onRegister();
-    navigate("/home");
+    
+    alert("Registration successful! Please log in.");
+    navigate("/login");
   }
 
   return (
-    <div className="panel" style={{ maxWidth:700, margin:"24px auto" }}>
-      <h2 style={{ marginTop:0 }}>Create account</h2>
+    <div className="container-auth panel-card">
+      <h2 style={{fontSize: '2rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '25px', textAlign: 'center'}}>Create Account</h2>
+
       <form onSubmit={submit}>
-        <div className="form-row" style={{ display:"flex", gap:12 }}>
-          <div style={{ flex:1 }} className="field">
-            <label>Full name</label>
+        <div className="form-group">
+            <label>Full Name</label>
             <input 
-              className="input" 
+              className="form-input" 
               value={name} 
-              onChange={(e) => setName(e.target.value)} // FIXED HERE
-              placeholder="Jane Doe" 
+              onChange={(e) => setName(e.target.value)} 
+              placeholder="Enter name here" 
             />
-          </div>
-          <div style={{ flex:1 }} className="field">
-            <label>Work email</label>
+        </div>
+        
+        <div className="form-group">
+            <label>Work Email</label>
             <input 
-              className="input" 
+              className="form-input" 
+              type="email" 
               value={email} 
-              onChange={(e) => setEmail(e.target.value)} // FIXED HERE
-              placeholder="you@company.com" 
+              onChange={(e) => setEmail(e.target.value)} 
+              placeholder="Enter email here" 
             />
-          </div>
         </div>
 
-        <div className="field">
+        <div className="form-group">
           <label>Password</label>
           <input 
-            className="input" 
+            className="form-input" 
             type="password" 
             value={password} 
-            onChange={(e) => setPassword(e.target.value)} // FIXED HERE
+            onChange={(e) => setPassword(e.target.value)} 
             placeholder="Choose a strong password" 
           />
-          <div className="small">6+ characters recommended.</div>
         </div>
 
-        {err && <div style={{color:"#b91c1c", marginBottom:10}}>{err}</div>}
+        {err && <div style={{color: '#e74c3c', fontSize: '0.9rem', marginBottom: '10px', textAlign: 'center'}}>{err}</div>}
 
-        <div className="form-actions">
-          <button className="btn-primary" type="submit">Create account</button>
-          <button type="button" className="btn-ghost" onClick={()=>navigate("/login")}>Already have an account?</button>
+        <button className="btn-primary" type="submit" style={{width: '100%', marginTop: '10px'}}>
+            Register Account
+        </button>
+        
+        
+        
+        <div style={{ marginTop: 20, textAlign: 'center', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+            Already have an account? <Link to="/login" style={{color: 'var(--primary)', fontWeight: '600'}}>Sign In</Link>
         </div>
       </form>
     </div>

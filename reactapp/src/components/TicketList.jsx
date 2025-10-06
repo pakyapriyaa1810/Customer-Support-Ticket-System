@@ -1,36 +1,63 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React from 'react';
+import { Link } from 'react-router-dom';
 
+export default function TicketList({ tickets, isDashboard = false }) {
 
-export default function TicketList({ tickets = [] }) {
-  const demo = tickets.length ? tickets : [
-    { id: "TCK-1001", subject: "Unable to login", status: "Open", priority: "High", meta: "Account" },
-    { id: "TCK-1002", subject: "Invoice mismatch", status: "Pending", priority: "Medium", meta: "Billing" },
-    { id: "TCK-1003", subject: "Feature request", status: "Closed", priority: "Low", meta: "Product" },
-  ];
+  if (!tickets || tickets.length === 0) {
+    return (
+        <div className="panel-card" style={{textAlign: 'center', padding: '50px', color: 'var(--gray-600)'}}>
+            No tickets found.
+        </div>
+    );
+  }
+
+  const handleDelete = (id) => {
+    alert(`Mock deletion of ticket ID: ${id}`);
+  };
+
+  const handleStatusChange = (id, newStatus) => {
+    alert(`Mock update of ticket ID ${id} to status: ${newStatus}`);
+  };
 
   return (
-    <div>
-      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12 }}>
-        <h3 style={{ margin: 0 }}>Tickets</h3>
-        <Link to="/tickets/new" className="btn-primary">New Ticket</Link>
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        {demo.map(t => (
-          <div key={t.id} className="ticket-item">
-            <div>
-              <div style={{ fontWeight:700 }}>{t.subject}</div>
-              <div className="ticket-meta">{t.id} • {t.meta}</div>
-            </div>
-
-            <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
-              <div className={`badge ${t.priority.toLowerCase()}`}>{t.priority}</div>
-              <div style={{ fontSize:13, color:"var(--muted)" }}>{t.status}</div>
-            </div>
+    <div className="ticket-grid" style={isDashboard ? {gridTemplateColumns: '1fr'} : {}}>
+      {tickets.map((ticket) => (
+        <div key={ticket.id} className="panel-card ticket-card" style={isDashboard ? {marginBottom: '10px', padding: '15px'} : {}}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px'}}>
+            <h4 className="ticket-title" style={{margin: 0}}>{ticket.title}</h4>
+            <span className={`status-badge status-${ticket.status.replace(' ', '-')}`}>{ticket.status}</span>
           </div>
-        ))}
-      </div>
+          
+          <div style={{fontSize: '0.9rem', color: 'var(--gray-600)', marginBottom: '10px'}}>
+              ID: {ticket.id} | Priority: {ticket.priority} | Agent: {ticket.agent}
+          </div>
+          
+                    {/* Hide actions on dashboard view */}
+          {!isDashboard && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px', borderTop: '1px solid #eee', paddingTop: '10px' }}>
+                <select 
+                    className="form-select"
+                    value={ticket.status} 
+                    onChange={(e) => handleStatusChange(ticket.id, e.target.value)}
+                    style={{padding: '8px', width: '150px'}}
+                >
+                    <option value="Open">Open</option>
+                    <option value="In-Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+                <Link to={`/tickets/${ticket.id}`} className="btn-secondary" style={{padding: '8px 12px'}}>View Details</Link>
+                <button 
+                    className="btn-secondary"
+                    onClick={() => handleDelete(ticket.id)}
+                    style={{color: 'var(--danger)', border: 'none'}}
+                >
+                    Delete
+                </button>
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

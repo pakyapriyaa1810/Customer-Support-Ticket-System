@@ -9,57 +9,59 @@ export default function Login({ onLogin }) {
 
   function validate() {
     if (!email) return "Email required";
-    if (!/\S+@\S+\.\S+/.test(email)) return "Enter valid email";
     if (!password) return "Password required";
+    if (!/\S+@\S+\.\S+/.test(email)) return "Enter valid email";
     if (password.length < 6) return "Password min 6 chars";
+    
     return "";
   }
 
   function submit(e) {
     e.preventDefault();
+    setErr("");
     const v = validate();
     if (v) { setErr(v); return; }
-    // demo auth
-    localStorage.setItem("css_logged_in", "1");
-    if (onLogin) onLogin();
+    
+    onLogin();
     navigate("/home");
   }
 
   return (
-    <div className="panel" style={{ maxWidth:480, margin:"28px auto" }}>
-      <h2 style={{ marginTop:0 }}>Sign in</h2>
+    <div className="container-auth panel-card">
+      <h2 style={{fontSize: '2rem', fontWeight: 800, color: 'var(--gray-900)', marginBottom: '25px', textAlign: 'center'}}>Sign In</h2>
 
       <form onSubmit={submit}>
-        <div className="field">
+        <div className="form-group">
           <label>Email</label>
           <input 
-            className="input" 
+            className="form-input" 
             type="email" 
             value={email} 
-            onChange={(e) => setEmail(e.target.value)} // FIXED HERE
-            placeholder="you@company.com" 
+            onChange={(e) => setEmail(e.target.value)} 
+            placeholder="Enter email here" 
           />
         </div>
 
-        <div className="field">
+        <div className="form-group">
           <label>Password</label>
           <input 
-            className="input" 
+            className="form-input" 
             type="password" 
             value={password} 
-            onChange={(e) => setPassword(e.target.value)} // FIXED HERE
-            placeholder="••••••" 
+            onChange={(e) => setPassword(e.target.value)} 
+            placeholder="Enter Password here" 
           />
         </div>
 
-        {err && <div style={{color:"#b91c1c", marginBottom:10}}>{err}</div>}
+        {err && <div style={{color: 'var(--danger)', fontSize: '0.9rem', marginBottom: '10px', textAlign: 'center'}}>{err}</div>}
 
-        <div className="form-actions">
-          <button className="btn-primary" type="submit">Sign in</button>
-          <Link to="/register" className="btn-ghost">Create account</Link>
+        <button className="btn-primary" type="submit" style={{width: '100%', marginTop: '10px'}}>
+            Sign In
+        </button>
+        
+        <div style={{ marginTop: 20, textAlign: 'center', fontSize: '0.9rem', color: 'var(--gray-500)' }}>
+            Don't have an account? <Link to="/register" style={{color: 'var(--primary)', fontWeight: '600'}}>Register here</Link>
         </div>
-
-        <div style={{ marginTop:12 }} className="small">Forgot password? <a href="#reset">Reset</a></div>
       </form>
     </div>
   );

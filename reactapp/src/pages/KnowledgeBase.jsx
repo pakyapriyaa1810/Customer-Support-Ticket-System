@@ -1,43 +1,51 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-/* This is a pages variant (same look & feel as earlier KB component) */
 export default function KnowledgeBase() {
   const [q, setQ] = useState("");
   const articles = [
-    { id:1, title:"Reset password", excerpt:"How to reset your account password." },
-    { id:2, title:"View invoices", excerpt:"Where to check invoices & payments." },
-    { id:3, title:"SLA policy", excerpt:"Our support SLA and escalation rules." },
+    { id:1, title:"How to Reset Account Password", excerpt:"A step-by-step guide to securely resetting your password.", category: "Account" },
+    { id:2, title:"Understanding Your Invoices", excerpt:"Where to check invoices, payment history, and subscription details.", category: "Billing" },
+    { id:3, title:"Support Service Level Agreement (SLA)", excerpt:"Our official support response times and escalation rules.", category: "General" },
+    { id:4, title:"Troubleshooting Common Connection Errors", excerpt:"Guide to fixing network issues and technical hiccups.", category: "Technical" },
   ];
-  const filtered = articles.filter(a => a.title.toLowerCase().includes(q.toLowerCase()) || a.excerpt.toLowerCase().includes(q.toLowerCase()));
+  
+  const filtered = articles.filter(a => 
+    a.title.toLowerCase().includes(q.toLowerCase()) || 
+    a.excerpt.toLowerCase().includes(q.toLowerCase())
+  );
 
   return (
-    <div style={{ display:"grid", gap:18 }}>
-      <div className="panel">
-        <h2 style={{ marginTop:0 }}>Knowledge Base</h2>
-        <div className="small">Find quick answers to common questions</div>
-        <div style={{ marginTop:12 }}>
-          <input 
-            className="input" 
-            placeholder="Search articles..." 
-            value={q} 
-            onChange={(e) => setQ(e.target.value)} // FIXED: Replaced invalid syntax with correct arrow function
-          />
-        </div>
-      </div>
-
-      <div className="kb-grid">
-        {filtered.map(a => (
-          <div key={a.id} className="panel">
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
-              <div>
-                <div style={{ fontWeight:700 }}>{a.title}</div>
-                <div className="small">{a.excerpt}</div>
-              </div>
-              <button className="btn-ghost">Read</button>
+    <div>
+        <h1 className="page-header">Knowledge Base</h1>
+        
+        <div className="panel-card" style={{marginBottom: '30px'}}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{fontSize: '1.1rem', color: 'var(--text-muted)'}}>
+                    Find quick answers to common questions
+                </div>
+                <input 
+                    className="form-input" 
+                    placeholder="Search articles..." 
+                    value={q} 
+                    onChange={(e) => setQ(e.target.value)} 
+                    style={{ width: '300px' }} 
+                />
             </div>
-          </div>
-        ))}
-      </div>
+        </div>
+
+        <div className="ticket-grid" style={{gap: '15px', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))'}}>
+            {filtered.map(a => (
+                // Article card is a panel-card
+                <Link to="#" key={a.id} className="panel-card" style={{textDecoration: 'none', borderLeft: '4px solid #2ecc71'}}>
+                    <h3 className="ticket-title" style={{margin: 0}}>{a.title}</h3>
+                    <div style={{fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '5px'}}>{a.excerpt}</div>
+                    <div style={{fontSize: '0.8rem', fontWeight: 600, color: 'var(--primary)', marginTop: '10px'}}>{a.category}</div>
+                </Link>
+            ))}
+           
+            {filtered.length === 0 && <div className="panel-card" style={{gridColumn: '1 / -1', textAlign: 'center'}}>No articles found.</div>}
+        </div>
     </div>
   );
 }

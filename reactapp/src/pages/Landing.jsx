@@ -1,31 +1,51 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Landing() {
-  return (
-    <div className="panel" style={{ display:"flex", gap:20, alignItems:"center", marginTop:12 }}>
-      <div style={{ flex:1 }}>
-        <h1 className="h1">SupportSuite — Customer support made delightful</h1>
-        <p className="lead">Manage tickets, measure SLAs, and empower your support agents with a modern, focused workspace.</p>
+    const navigate = useNavigate();
 
-        <div style={{ display:"flex", gap:12, marginTop:16 }}>
-          <Link to="/register" className="btn-primary">Get started</Link>
-          <Link to="/login" className="btn-ghost">Sign in</Link>
+    return (
+        <div className="main-content" style={{textAlign: 'center', padding: '100px 20px'}}>
+            <h1 style={{fontSize: '4rem', fontWeight: 900, color: 'var(--gray-900)', margin: '0 0 15px'}}>
+                Expert Customer Support
+            </h1>
+            <p style={{fontSize: '1.5rem', color: 'var(--gray-600)', maxWidth: '800px', margin: '0 auto 40px'}}>
+                Resolve issues faster, empower your team, and track everything with our professional, cloud-based ticket system.
+            </p>
+            <div style={{display: 'flex', justifyContent: 'center', gap: '20px'}}>
+                <button 
+                    className="btn-primary" 
+                    onClick={() => navigate('/login')}
+                >
+                    Get Started (Login)
+                </button>
+                <button 
+                    className="btn-secondary" 
+                    onClick={() => navigate('/register')}
+                >
+                    Create Account
+                </button>
+            </div>
+            
+          
+            {/* Feature Cards with Glassmorphic Style */}
+            <div style={{marginTop: '80px'}}>
+                <h3 className='page-header' style={{border: 'none', textAlign: 'center'}}>Core Capabilities</h3>
+                <div className='ticket-grid' style={{gridTemplateColumns: 'repeat(3, 1fr)', maxWidth: '1000px', margin: '20px auto'}}>
+                    <div className='panel-card'>
+                        <div style={{fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)'}}>Fast Resolution</div>
+                        <div style={{marginTop: '5px', color: 'var(--gray-600)'}}>Automated routing and SLA tracking ensures timely responses.</div>
+                    </div>
+                    <div className='panel-card'>
+                        <div style={{fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)'}}>Centralized Data</div>
+                        <div style={{marginTop: '5px', color: 'var(--gray-600)'}}>All communication, history, and status updates in one place.</div>
+                    </div>
+                    <div className='panel-card'>
+                        <div style={{fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)'}}>Self-Service</div>
+                        <div style={{marginTop: '5px', color: 'var(--gray-600)'}}>Empower customers with a searchable Knowledge Base.</div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div style={{ marginTop:20 }}>
-          <div className="field">
-            <label>Why SupportSuite</label>
-            <div className="small">Unified ticketing, knowledge base, SLA monitoring and analytics — designed for speed and clarity.</div>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ width:420 }}>
-        <div className="panel" style={{ height:300, display:"grid", placeItems:"center" }}>
-          <img alt="illustration" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=60&auto=format&fit=crop" style={{ width:"100%", height:"100%", objectFit:"cover", borderRadius:12 }} />
-        </div>
-      </div>
-    </div>
-  );
+    );
 }

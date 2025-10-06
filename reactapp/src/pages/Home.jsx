@@ -1,55 +1,56 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import TicketList from '../components/TicketList';
 
-export default function Home() {
-  return (
-    <div style={{ display:"grid", gap:18 }}>
-      <div className="panel" style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+export default function Home({ tickets }) {
+    const openTickets = tickets.filter(t => t.status === "Open").length;
+    const highPriority = tickets.filter(t => t.priority === "High" || t.priority === "Critical").length;
+    const resolvedTickets = tickets.filter(t => t.status === "Resolved").length;
+
+    return (
         <div>
-          <div style={{ color:"var(--muted)", fontSize:13 }}>Overview</div>
-          <h2 style={{ margin:0 }}>Welcome back — Support snapshot</h2>
-        </div>
-        <div style={{ display:"flex", gap:12 }}>
-          <Link to="/tickets/new" className="btn-primary">Create Ticket</Link>
-          <Link to="/tickets" className="btn-ghost">View Tickets</Link>
-        </div>
-      </div>
+            <h1 className="page-header">Welcome to Customer Support Ticket System!</h1>
 
-      <div className="grid-3">
-        <div className="panel">
-          <div style={{ color:"var(--muted)" }}>Open Tickets</div>
-          <div style={{ fontSize:28, fontWeight:800 }}>128</div>
-        </div>
-        <div className="panel">
-          <div style={{ color:"var(--muted)" }}>Avg. Response</div>
-          <div style={{ fontSize:28, fontWeight:800 }}>3h 12m</div>
-        </div>
-        <div className="panel">
-          <div style={{ color:"var(--muted)" }}>SLA Compliance</div>
-          <div style={{ fontSize:28, fontWeight:800 }}>92%</div>
-        </div>
-      </div>
+         
 
-      <div className="panel">
-        <h3 style={{ marginTop:0 }}>Recent Activity</h3>
-        <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-          <div className="ticket-item">
-            <div>
-              <div style={{ fontWeight:700 }}>TCK-201 — Customer can't login</div>
-              <div className="ticket-meta">Billing • Sep 28</div>
+            <div className="ticket-grid" style={{marginBottom: '30px', gridTemplateColumns: 'repeat(4, 1fr)', gap: '25px'}}>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--primary)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>Open Tickets</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)'}}>{openTickets}</div>
+                </div>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--danger)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>High Priority</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--danger)'}}>{highPriority}</div>
+                </div>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--success)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>Resolved Today (Mock)</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--success)'}}>{resolvedTickets}</div>
+                </div>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--warning)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>SLA Rate (Mock)</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--warning)'}}>98.5%</div>
+                </div>
             </div>
-            <div className="badge high">Open</div>
-          </div>
 
-          <div className="ticket-item">
-            <div>
-              <div style={{ fontWeight:700 }}>TCK-198 — Invoice missing</div>
-              <div className="ticket-meta">Billing • Sep 27</div>
+            <div className="panel-card">
+                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px'}}>
+                    <h3 style={{marginTop: 0, fontWeight: 700}}>Recent Open Tickets</h3>
+                    <Link to="/tickets" className="btn-secondary" style={{padding: '8px 15px'}}>View All</Link>
+                </div>
+                
+                <TicketList tickets={tickets.slice(0, 3)} isDashboard={true} /> 
             </div>
-            <div className="badge medium">Pending</div>
-          </div>
+
+            <div style={{marginTop: '30px'}} className="ticket-grid" >
+                <Link to="/analytics" className="panel-card" style={{textDecoration: 'none', textAlign: 'center'}}>
+                    <h4 style={{marginTop: 0, color: 'var(--primary)'}}>Analytics Report</h4>
+                    <p style={{color: 'var(--gray-600)', margin: 0}}>Review performance metrics.</p>
+                </Link>
+                <Link to="/knowledge-base" className="panel-card" style={{textDecoration: 'none', textAlign: 'center'}}>
+                    <h4 style={{marginTop: 0, color: 'var(--primary)'}}>Search Knowledge Base</h4>
+                    <p style={{color: 'var(--gray-600)', margin: 0}}>Find solutions quickly.</p>
+                </Link>
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 }
