@@ -5,7 +5,7 @@ export default function TicketList({ tickets, isDashboard = false }) {
 
   if (!tickets || tickets.length === 0) {
     return (
-        <div className="panel-card" style={{textAlign: 'center', padding: '50px', color: 'var(--gray-600)'}}>
+        <div className="panel-card" style={{textAlign: 'center', padding: '50px', color: 'var(--violet-600)'}}>
             No tickets found.
         </div>
     );
@@ -28,7 +28,7 @@ export default function TicketList({ tickets, isDashboard = false }) {
             <span className={`status-badge status-${ticket.status.replace(' ', '-')}`}>{ticket.status}</span>
           </div>
           
-          <div style={{fontSize: '0.9rem', color: 'var(--gray-600)', marginBottom: '10px'}}>
+          <div style={{fontSize: '0.9rem', color: 'var(--violet-600)', marginBottom: '10px'}}>
               ID: {ticket.id} | Priority: {ticket.priority} | Agent: {ticket.agent}
           </div>
           

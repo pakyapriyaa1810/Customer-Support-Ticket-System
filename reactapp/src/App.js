@@ -16,14 +16,21 @@ import Tickets from "./pages/Tickets";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
 
-// Mock ticket data (No backend required)
-const getTickets = () => Promise.resolve([
-    { id: 1001, title: "Database connection failed", status: "Open", priority: "High", date: "2025-10-01", agent: "Unassigned" },
-    { id: 1002, title: "Email notification error", status: "In-Progress", priority: "Medium", date: "2025-10-02", agent: "Jane Doe" },
-    { id: 1003, title: "Password reset loop", status: "Resolved", priority: "Low", date: "2025-10-03", agent: "John Smith" },
-    { id: 1004, title: "Login screen UI bug", status: "Open", priority: "Critical", date: "2025-10-04", agent: "Unassigned" },
-    { id: 1005, title: "Invoice download error", status: "Closed", priority: "Medium", date: "2025-10-05", agent: "Alice Johnson" },
-]);
+// Mock ticket data with localStorage persistence
+const getStoredTickets = () => {
+    const stored = localStorage.getItem('tickets');
+    return stored ? JSON.parse(stored) : [
+        { id: 1001, title: "Database connection failed", status: "Open", priority: "High", date: "2025-10-01", agent: "Unassigned" },
+        { id: 1002, title: "Email notification error", status: "In-Progress", priority: "Medium", date: "2025-10-02", agent: "Jane Doe" },
+        { id: 1003, title: "Password reset loop", status: "Resolved", priority: "Low", date: "2025-10-03", agent: "John Smith" },
+        { id: 1004, title: "Login screen UI bug", status: "Open", priority: "Critical", date: "2025-10-04", agent: "Unassigned" },
+        { id: 1005, title: "Invoice download error", status: "Closed", priority: "Medium", date: "2025-10-05", agent: "Alice Johnson" },
+    ];
+};
+
+const saveTickets = (tickets) => {
+    localStorage.setItem('tickets', JSON.stringify(tickets));
+};
 
 const App = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(
@@ -32,14 +39,31 @@ const App = () => {
     const [tickets, setTickets] = useState([]);
 
     const fetchTickets = () => {
-        getTickets().then(data => setTickets(data));
+        const data = getStoredTickets();
+        setTickets(data);
+    };
+
+    const addTicket = (newTicket) => {
+        const updatedTickets = [...tickets, {
+            ...newTicket,
+            id: Math.max(...tickets.map(t => t.id), 1000) + 1,
+            status: "Open",
+            agent: "Unassigned",
+            date: new Date().toISOString().split('T')[0]
+        }];
+        setTickets(updatedTickets);
+        saveTickets(updatedTickets);
     };
 
     useEffect(() => {
-        if (isLoggedIn) {
-            fetchTickets();
+        fetchTickets();
+    }, []);
+    
+    useEffect(() => {
+        if (tickets.length > 0) {
+            saveTickets(tickets);
         }
-    }, [isLoggedIn]);
+    }, [tickets]);
     const handleLogin = () => {
         localStorage.setItem("isLoggedIn", "true");
         setIsLoggedIn(true);
@@ -76,7 +100,7 @@ const App = () => {
                         {/* Dashboard is now Home */}
                         <Route path="/home" element={<ProtectedRoute><Home tickets={tickets} /></ProtectedRoute>} /> 
                         <Route path="/tickets" element={<ProtectedRoute><Tickets tickets={tickets} /></ProtectedRoute>} />
-                        <Route path="/tickets/new" element={<ProtectedRoute><TicketForm /></ProtectedRoute>} />
+                        <Route path="/tickets/new" element={<ProtectedRoute><TicketForm onTicketCreate={addTicket} /></ProtectedRoute>} />
                         <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
                         
                         {/* Fallback */}

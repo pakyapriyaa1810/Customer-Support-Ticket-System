@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function TicketForm() {
+export default function TicketForm({ onTicketCreate }) {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [category, setCategory] = useState("General");
@@ -21,9 +21,15 @@ export default function TicketForm() {
       return;
     }
     
-    // Mock Submission
-    alert(`Ticket "${title}" created successfully!`);
+    const newTicket = {
+      title,
+      description: desc,
+      category,
+      priority
+    };
     
+    onTicketCreate(newTicket);
+    alert(`Ticket "${title}" created successfully!`);
     navigate("/tickets");
   }
 

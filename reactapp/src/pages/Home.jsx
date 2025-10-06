@@ -15,19 +15,19 @@ export default function Home({ tickets }) {
 
             <div className="ticket-grid" style={{marginBottom: '30px', gridTemplateColumns: 'repeat(4, 1fr)', gap: '25px'}}>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--primary)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>Open Tickets</div>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Open Tickets</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)'}}>{openTickets}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--danger)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>High Priority</div>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>High Priority</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--danger)'}}>{highPriority}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--success)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>Resolved Today (Mock)</div>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Resolved Today (Mock)</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--success)'}}>{resolvedTickets}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--warning)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--gray-600)'}}>SLA Rate (Mock)</div>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>SLA Rate (Mock)</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--warning)'}}>98.5%</div>
                 </div>
             </div>
@@ -44,11 +44,11 @@ export default function Home({ tickets }) {
             <div style={{marginTop: '30px'}} className="ticket-grid" >
                 <Link to="/analytics" className="panel-card" style={{textDecoration: 'none', textAlign: 'center'}}>
                     <h4 style={{marginTop: 0, color: 'var(--primary)'}}>Analytics Report</h4>
-                    <p style={{color: 'var(--gray-600)', margin: 0}}>Review performance metrics.</p>
+                    <p style={{color: 'var(--violet-600)', margin: 0}}>Review performance metrics.</p>
                 </Link>
                 <Link to="/knowledge-base" className="panel-card" style={{textDecoration: 'none', textAlign: 'center'}}>
                     <h4 style={{marginTop: 0, color: 'var(--primary)'}}>Search Knowledge Base</h4>
-                    <p style={{color: 'var(--gray-600)', margin: 0}}>Find solutions quickly.</p>
+                    <p style={{color: 'var(--violet-600)', margin: 0}}>Find solutions quickly.</p>
                 </Link>
             </div>
         </div>
