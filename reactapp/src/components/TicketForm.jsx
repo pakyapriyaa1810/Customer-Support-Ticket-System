@@ -1,47 +1,62 @@
-// src/pages/TicketForm.js
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+
 export default function TicketForm() {
   const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const [desc, setDesc] = useState("");
   const [category, setCategory] = useState("General");
   const [priority, setPriority] = useState("Medium");
-  const [file, setFile] = useState(null);
-  const [err, setErr] = useState("");
+  const [fileName, setFileName] = useState(null);
   const navigate = useNavigate();
 
-  const handleFile = (e) => setFile(e.target.files?.[0] ?? null);
+  function handleFile(e) {
+    const f = e.target.files?.[0];
+    setFileName(f ? f.name : null);
+  }
 
-  const submit = (e) => {
+  function submit(e) {
     e.preventDefault();
-    if (!title || !description) {
-      setErr("Please provide a title and description");
+    if (!title || !desc) {
+      alert("Please provide title and description.");
       return;
     }
-    // Demo: just navigate back to tickets; replace with API call in real app
+    // demo: no backend. redirect to tickets.
     navigate("/tickets");
-  };
-
+  }
+  
   return (
-    <div className="panel" style={{ maxWidth: 820, margin: "0 auto" }}>
-      <h2 style={{ marginTop: 0 }}>Create Ticket</h2>
+    <div className="panel" style={{ maxWidth:900, margin:"0 auto" }}>
+      <h2 style={{ marginTop: 0 }}>Create ticket</h2>
       <form onSubmit={submit}>
         <div className="field">
           <label>Title</label>
-          <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Short summary of the issue" />
+          <input 
+            className="input" 
+            value={title} 
+            onChange={(e) => setTitle(e.target.value)} // FIXED HERE
+            placeholder="Short summary" 
+          />
         </div>
 
         <div className="field">
           <label>Description</label>
-          <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Detailed description" />
+          <textarea 
+            value={desc} 
+            onChange={(e) => setDesc(e.target.value)} // FIXED HERE
+            placeholder="Describe the issue in detail" 
+          />
         </div>
 
-        <div className="form-row">
-          <div style={{ flex: 1 }}>
+        <div style={{ display:"flex", gap:12 }}>
+          <div style={{ flex:1 }}>
             <div className="field">
               <label>Category</label>
-              <select value={category} onChange={e => setCategory(e.target.value)}>
+              <select 
+                className="input" 
+                value={category} 
+                onChange={(e) => setCategory(e.target.value)} // FIXED HERE
+              >
                 <option>General</option>
                 <option>Account</option>
                 <option>Billing</option>
@@ -49,11 +64,14 @@ export default function TicketForm() {
               </select>
             </div>
           </div>
-
-          <div style={{ width: 160 }}>
+          <div style={{ width:160 }}>
             <div className="field">
               <label>Priority</label>
-              <select value={priority} onChange={e => setPriority(e.target.value)}>
+              <select 
+                className="input" 
+                value={priority} 
+                onChange={(e) => setPriority(e.target.value)} // FIXED HERE
+              >
                 <option>Low</option>
                 <option>Medium</option>
                 <option>High</option>
@@ -62,18 +80,17 @@ export default function TicketForm() {
             </div>
           </div>
         </div>
+        
 
         <div className="field">
           <label>Attachment</label>
           <input type="file" onChange={handleFile} />
-          <div className="small">{file ? `Selected: ${file.name}` : "Supported: PNG, JPG, PDF (client-side only)"}</div>
+          {fileName && <div className="small">Selected: {fileName}</div>}
         </div>
 
-        {err && <div style={{ color: "var(--danger)", marginBottom: 12 }}>{err}</div>}
-
-        <div className="form-btns">
-          <button className="btn btn-primary" type="submit">Create</button>
-          <button type="button" className="btn btn-ghost" onClick={() => navigate("/tickets")}>Cancel</button>
+        <div className="form-actions">
+          <button className="btn-primary" type="submit">Create</button>
+          <button type="button" className="btn-ghost" onClick={()=>navigate("/tickets")}>Cancel</button>
         </div>
       </form>
     </div>
