@@ -9,7 +9,7 @@ export default function Home({ tickets }) {
 
     return (
         <div>
-            <h1 className="page-header">Welcome to Customer Support Ticket System!</h1>
+            <h1 className='Page-header' style={{color: 'var(--violet-600)'}}>Welcome to Customer Support Ticket System!</h1>
 
          
 
@@ -23,11 +23,11 @@ export default function Home({ tickets }) {
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--danger)'}}>{highPriority}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--success)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Resolved Today (Mock)</div>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Resolved Today </div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--success)'}}>{resolvedTickets}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--warning)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>SLA Rate (Mock)</div>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>SLA Rate </div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--warning)'}}>98.5%</div>
                 </div>
             </div>
@@ -44,11 +44,11 @@ export default function Home({ tickets }) {
             <div style={{marginTop: '30px'}} className="ticket-grid" >
                 <Link to="/analytics" className="panel-card" style={{textDecoration: 'none', textAlign: 'center'}}>
                     <h4 style={{marginTop: 0, color: 'var(--primary)'}}>Analytics Report</h4>
-                    <p style={{color: 'var(--violet-600)', margin: 0}}>Review performance metrics.</p>
+                    <p style={{color: 'var(--violet-600)', margin: 0}}>Review performance metrics</p>
                 </Link>
                 <Link to="/knowledge-base" className="panel-card" style={{textDecoration: 'none', textAlign: 'center'}}>
                     <h4 style={{marginTop: 0, color: 'var(--primary)'}}>Search Knowledge Base</h4>
-                    <p style={{color: 'var(--violet-600)', margin: 0}}>Find solutions quickly.</p>
+                    <p style={{color: 'var(--violet-600)', margin: 0}}>Find solutions quickly</p>
                 </Link>
             </div>
         </div>

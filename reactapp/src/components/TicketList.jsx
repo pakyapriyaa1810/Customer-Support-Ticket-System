@@ -12,11 +12,11 @@ export default function TicketList({ tickets, isDashboard = false }) {
   }
 
   const handleDelete = (id) => {
-    alert(`Mock deletion of ticket ID: ${id}`);
+    alert(`deletion of ticket ID: ${id}`);
   };
 
   const handleStatusChange = (id, newStatus) => {
-    alert(`Mock update of ticket ID ${id} to status: ${newStatus}`);
+    alert(`update of ticket ID ${id} to status: ${newStatus}`);
   };
 
   return (

@@ -10,7 +10,6 @@ export default function Header({ isLoggedIn, onLogout }) {
     navigate('/login');
   };
 
-  // Helper to check if a link is active for styling
   const isActive = (path) => location.pathname === path;
 
   return (

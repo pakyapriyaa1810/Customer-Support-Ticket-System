@@ -26,7 +26,8 @@ export default function Register() {
   }
 
   return (
-    <div className="container-auth panel-card">
+    <div className="auth-page">
+      <div className="container-auth panel-card">
       <h2 style={{fontSize: '2rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '25px', textAlign: 'center'}}>Create Account</h2>
 
       <form onSubmit={submit}>
@@ -74,6 +75,7 @@ export default function Register() {
             Already have an account? <Link to="/login" style={{color: 'var(--primary)', fontWeight: '600'}}>Sign In</Link>
         </div>
       </form>
+      </div>
     </div>
   );
 }

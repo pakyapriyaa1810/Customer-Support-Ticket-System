@@ -89,8 +89,9 @@ export default function TicketForm({ onTicketCreate }) {
         
 
         <div className="form-group">
-          <label>File Attachment (Optional)</label>
-          <input type="file" onChange={handleFile} />
+          {/*<label>File Attachment (Optional)</label>*/}
+          {/*<input type="file" onChange={handleFile} />*/}
+          {/*<button type="submit">choose file</button>*/}
           {fileName && <div style={{fontSize: '0.9rem', color: 'var(--primary)', marginTop: '5px'}}>Selected: {fileName}</div>}
         </div>
 

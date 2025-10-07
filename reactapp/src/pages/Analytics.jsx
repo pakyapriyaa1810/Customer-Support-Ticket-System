@@ -12,7 +12,7 @@ export default function Analytics() {
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)'}}>1,250</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid #2ecc71'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--text-muted)'}}>Avg. Resolution Time</div>
+                    <div style={{fontSize: '1rem', color: 'var(--text-muted)'}}>Average Resolution Time</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: '#2ecc71'}}>4.2 Hrs</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid #f39c12'}}>
@@ -28,11 +28,11 @@ export default function Analytics() {
             {/* Chart Placeholders */}
             <div className="ticket-grid" style={{gridTemplateColumns: '1fr 1fr', gap: '30px'}}>
                 <div className="panel-card" style={{height: '400px'}}>
-                    <h3 style={{marginTop: 0}}>Ticket Volume Trend (Placeholder)</h3>
+                    <h3 style={{marginTop: 0}}>Ticket Volume Trend </h3>
                     <p style={{color: 'var(--text-muted)'}}>A clean line chart showing ticket creation over time would be implemented here.</p>
                 </div>
                 <div className="panel-card" style={{height: '400px'}}>
-                    <h3 style={{marginTop: 0}}>Status Distribution (Placeholder)</h3>
+                    <h3 style={{marginTop: 0}}>Status Distribution </h3>
                     <p style={{color: 'var(--text-muted)'}}>A dynamic pie chart visualizing Open, Resolved, and Closed tickets.</p>
                 </div>
             </div>

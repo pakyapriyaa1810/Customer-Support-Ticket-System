@@ -28,7 +28,6 @@ export default function Landing() {
             </div>
             
           
-            {/* Feature Cards with Glassmorphic Style */}
             <div style={{marginTop: '80px'}}>
                 <h3 className='page-header' style={{border: 'none', textAlign: 'center'}}>Core Capabilities</h3>
                 <div className='ticket-grid' style={{gridTemplateColumns: 'repeat(3, 1fr)', maxWidth: '1000px', margin: '20px auto'}}>

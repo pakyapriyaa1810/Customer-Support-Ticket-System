@@ -27,7 +27,8 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div className="container-auth panel-card">
+    <div className="auth-page">
+      <div className="container-auth panel-card">
       <h2 style={{fontSize: '2rem', fontWeight: 800, color: 'var(--violet-800)', marginBottom: '25px', textAlign: 'center'}}>Sign In</h2>
 
       <form onSubmit={submit}>
@@ -63,6 +64,7 @@ export default function Login({ onLogin }) {
             Don't have an account? <Link to="/register" style={{color: 'var(--primary)', fontWeight: '600'}}>Register here</Link>
         </div>
       </form>
+      </div>
     </div>
   );
 }
