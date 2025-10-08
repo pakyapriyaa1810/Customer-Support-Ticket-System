@@ -1,6 +1,5 @@
 import axios from "axios";
 
-// Replace with your backend URL (Spring Boot runs usually on http://localhost:8080)
 const BASE_URL = "http://localhost:8080/api/tickets";
 
 export const getTickets = async () => {
@@ -14,12 +13,16 @@ export const createTicket = async (ticket) => {
 };
 
 export const updateStatus = async (id, status) => {
-  const res = await axios.put(`${BASE_URL}/${id}/status`, { status });
+  const res = await axios.put(`${BASE_URL}/${id}/status`, status, {
+    headers: { "Content-Type": "application/json" },
+  });
   return res.data;
 };
 
 export const addComment = async (id, comment) => {
-  const res = await axios.post(`${BASE_URL}/${id}/comment`, { comment });
+  const res = await axios.post(`${BASE_URL}/${id}/comment`, comment, {
+    headers: { "Content-Type": "application/json" },
+  });
   return res.data;
 };
 
