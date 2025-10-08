@@ -11,8 +11,11 @@ public class Department {
     private String name;
 
     @ManyToOne
-    @JoinColumn(name = "manager_id")
-    private UserEntity manager; // Optional: if you have a User entity
+@JoinColumn(name = "manager_id", nullable = true)
+private UserEntity manager;
+
+    // @JoinColumn(name = "manager_id")
+    // private UserEntity manager; 
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
