@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import TicketList from "../components/TicketList";
 import Pagination from "../components/Pagination";
 
-export default function Tickets({ tickets }) {
+export default function Tickets({ tickets, onUpdateStatus, onDeleteTicket, loading }) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -53,15 +53,21 @@ export default function Tickets({ tickets }) {
             style={{ width: '180px' }}
           >
             <option value="">All Statuses</option>
-            <option value="Open">Open</option>
-            <option value="In-Progress">In Progress</option>
-            <option value="Resolved">Resolved</option>
-            <option value="Closed">Closed</option>
+            <option value="OPEN">Open</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="CLOSED">Closed</option>
           </select>
         </div>
       </div>
 
-      <TicketList tickets={paginatedTickets} />
+      {loading ? (
+        <div className="panel-card" style={{textAlign: 'center', padding: '50px'}}>
+          Loading tickets...
+        </div>
+      ) : (
+        <TicketList tickets={paginatedTickets} onUpdateStatus={onUpdateStatus} onDeleteTicket={onDeleteTicket} />
+      )}
       
       <Pagination 
         currentPage={currentPage}

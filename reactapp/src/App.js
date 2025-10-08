@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"; 
 import "./main.css";
+import { getTickets, createTicket, updateTicket, updateStatus, deleteTicket } from "./api";
 
 // Components and Layout
 import Header from "./components/Header"; // Renamed
@@ -16,54 +17,73 @@ import Tickets from "./pages/Tickets";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
 
-// Mock ticket data with localStorage persistence
-const getStoredTickets = () => {
-    const stored = localStorage.getItem('tickets');
-    return stored ? JSON.parse(stored) : [
-        { id: 1001, title: "Database connection failed", status: "Open", priority: "High", date: "2025-10-01", agent: "Unassigned" },
-        { id: 1002, title: "Email notification error", status: "In-Progress", priority: "Medium", date: "2025-10-02", agent: "Jane Doe" },
-        { id: 1003, title: "Password reset loop", status: "Resolved", priority: "Low", date: "2025-10-03", agent: "John Smith" },
-        { id: 1004, title: "Login screen UI bug", status: "Open", priority: "Critical", date: "2025-10-04", agent: "Unassigned" },
-        { id: 1005, title: "Invoice download error", status: "Closed", priority: "Medium", date: "2025-10-05", agent: "Alice Johnson" },
-    ];
-};
-
-const saveTickets = (tickets) => {
-    localStorage.setItem('tickets', JSON.stringify(tickets));
-};
-
 const App = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(
         localStorage.getItem("isLoggedIn") === "true"
     );
     const [tickets, setTickets] = useState([]);
+    const [loading, setLoading] = useState(false);
 
-    const fetchTickets = () => {
-        const data = getStoredTickets();
-        setTickets(data);
-    };
-
-    const addTicket = (newTicket) => {
-        const updatedTickets = [...tickets, {
-            ...newTicket,
-            id: Math.max(...tickets.map(t => t.id), 1000) + 1,
-            status: "Open",
-            agent: "Unassigned",
-            date: new Date().toISOString().split('T')[0]
-        }];
-        setTickets(updatedTickets);
-        saveTickets(updatedTickets);
-    };
-
-    useEffect(() => {
-        fetchTickets();
-    }, []);
-    
-    useEffect(() => {
-        if (tickets.length > 0) {
-            saveTickets(tickets);
+    const fetchTickets = async () => {
+        try {
+            setLoading(true);
+            const data = await getTickets();
+            setTickets(data);
+        } catch (error) {
+            console.error('Error fetching tickets:', error);
+        } finally {
+            setLoading(false);
         }
-    }, [tickets]);
+    };
+
+    const addTicket = async (newTicket) => {
+        try {
+            const createdTicket = await createTicket(newTicket);
+            setTickets(prev => [...prev, createdTicket]);
+            return createdTicket;
+        } catch (error) {
+            console.error('Error creating ticket:', error);
+            throw error;
+        }
+    };
+
+    const handleUpdateTicket = async (id, updatedTicket) => {
+        try {
+            const updated = await updateTicket(id, updatedTicket);
+            setTickets(prev => prev.map(t => t.id === id ? updated : t));
+            return updated;
+        } catch (error) {
+            console.error('Error updating ticket:', error);
+            throw error;
+        }
+    };
+
+    const handleUpdateStatus = async (id, status) => {
+        try {
+            const updated = await updateStatus(id, status);
+            setTickets(prev => prev.map(t => t.id === id ? updated : t));
+            return updated;
+        } catch (error) {
+            console.error('Error updating status:', error);
+            throw error;
+        }
+    };
+
+    const handleDeleteTicket = async (id) => {
+        try {
+            await deleteTicket(id);
+            setTickets(prev => prev.filter(t => t.id !== id));
+        } catch (error) {
+            console.error('Error deleting ticket:', error);
+            throw error;
+        }
+    };
+
+    useEffect(() => {
+        if (isLoggedIn) {
+            fetchTickets();
+        }
+    }, [isLoggedIn]);
     const handleLogin = () => {
         localStorage.setItem("isLoggedIn", "true");
         setIsLoggedIn(true);
@@ -98,8 +118,8 @@ const App = () => {
 
                         {/* Protected Routes */}
                         {/* Dashboard is now Home */}
-                        <Route path="/home" element={<ProtectedRoute><Home tickets={tickets} /></ProtectedRoute>} /> 
-                        <Route path="/tickets" element={<ProtectedRoute><Tickets tickets={tickets} /></ProtectedRoute>} />
+                        <Route path="/home" element={<ProtectedRoute><Home tickets={tickets} loading={loading} /></ProtectedRoute>} /> 
+                        <Route path="/tickets" element={<ProtectedRoute><Tickets tickets={tickets} onUpdateStatus={handleUpdateStatus} onDeleteTicket={handleDeleteTicket} loading={loading} /></ProtectedRoute>} />
                         <Route path="/tickets/new" element={<ProtectedRoute><TicketForm onTicketCreate={addTicket} /></ProtectedRoute>} />
                         <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
                         

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-export default function TicketList({ tickets, isDashboard = false }) {
+export default function TicketList({ tickets, isDashboard = false, onUpdateStatus, onDeleteTicket }) {
 
   if (!tickets || tickets.length === 0) {
     return (
@@ -11,12 +11,22 @@ export default function TicketList({ tickets, isDashboard = false }) {
     );
   }
 
-  const handleDelete = (id) => {
-    alert(`deletion of ticket ID: ${id}`);
+  const handleDelete = async (id) => {
+    if (window.confirm('Are you sure you want to delete this ticket?')) {
+      try {
+        await onDeleteTicket(id);
+      } catch (error) {
+        alert('Error deleting ticket');
+      }
+    }
   };
 
-  const handleStatusChange = (id, newStatus) => {
-    alert(`update of ticket ID ${id} to status: ${newStatus}`);
+  const handleStatusChange = async (id, newStatus) => {
+    try {
+      await onUpdateStatus(id, newStatus);
+    } catch (error) {
+      alert('Error updating ticket status');
+    }
   };
 
   return (
@@ -29,8 +39,11 @@ export default function TicketList({ tickets, isDashboard = false }) {
           </div>
           
           <div style={{fontSize: '0.9rem', color: 'var(--violet-600)', marginBottom: '10px'}}>
-              ID: {ticket.id} | Priority: {ticket.priority} | Agent: {ticket.agent}
+              ID: {ticket.id} | Category: {ticket.category}
           </div>
+          <p style={{fontSize: '0.9rem', color: '#666', marginBottom: '10px'}}>
+              {ticket.description}
+          </p>
           
                     {/* Hide actions on dashboard view */}
           {!isDashboard && (
@@ -41,10 +54,10 @@ export default function TicketList({ tickets, isDashboard = false }) {
                     onChange={(e) => handleStatusChange(ticket.id, e.target.value)}
                     style={{padding: '8px', width: '150px'}}
                 >
-                    <option value="Open">Open</option>
-                    <option value="In-Progress">In Progress</option>
-                    <option value="Resolved">Resolved</option>
-                    <option value="Closed">Closed</option>
+                    <option value="OPEN">Open</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved</option>
+                    <option value="CLOSED">Closed</option>
                 </select>
                 <Link to={`/tickets/${ticket.id}`} className="btn-secondary" style={{padding: '8px 12px'}}>View Details</Link>
                 <button 

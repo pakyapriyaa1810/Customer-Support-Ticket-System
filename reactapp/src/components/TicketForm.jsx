@@ -5,7 +5,7 @@ export default function TicketForm({ onTicketCreate }) {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [category, setCategory] = useState("General");
-  const [priority, setPriority] = useState("Medium");
+
   const [fileName, setFileName] = useState(null);
   const navigate = useNavigate();
 
@@ -14,7 +14,7 @@ export default function TicketForm({ onTicketCreate }) {
     setFileName(f ? f.name : null);
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     if (!title || !desc) {
       alert("Please provide title and description.");
@@ -24,13 +24,16 @@ export default function TicketForm({ onTicketCreate }) {
     const newTicket = {
       title,
       description: desc,
-      category,
-      priority
+      category
     };
     
-    onTicketCreate(newTicket);
-    alert(`Ticket "${title}" created successfully!`);
-    navigate("/tickets");
+    try {
+      await onTicketCreate(newTicket);
+      alert(`Ticket "${title}" created successfully!`);
+      navigate("/tickets");
+    } catch (error) {
+      alert("Error creating ticket. Please try again.");
+    }
   }
 
   
@@ -58,33 +61,18 @@ export default function TicketForm({ onTicketCreate }) {
           />
         </div>
 
-        <div style={{ display:"flex", gap:15 }}>
-          <div style={{ flex:1 }} className="form-group">
-            <label>Category</label>
-            <select 
-              className="form-select" 
-              value={category} 
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option>General</option>
-              <option>Account</option>
-              <option>Billing</option>
-              <option>Technical</option>
-            </select>
-          </div>
-          <div style={{ flex:1 }} className="form-group">
-            <label>Priority</label>
-            <select 
-              className="form-select" 
-              value={priority} 
-              onChange={(e) => setPriority(e.target.value)}
-            >
-              <option>Low</option>
-              <option>Medium</option>
-              <option>High</option>
-              <option>Critical</option>
-            </select>
-          </div>
+        <div className="form-group">
+          <label>Category</label>
+          <select 
+            className="form-select" 
+            value={category} 
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option>General</option>
+            <option>Account</option>
+            <option>Billing</option>
+            <option>Technical</option>
+          </select>
         </div>
         
 

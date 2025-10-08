@@ -2,10 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import TicketList from '../components/TicketList';
 
-export default function Home({ tickets }) {
-    const openTickets = tickets.filter(t => t.status === "Open").length;
-    const highPriority = tickets.filter(t => t.priority === "High" || t.priority === "Critical").length;
-    const resolvedTickets = tickets.filter(t => t.status === "Resolved").length;
+export default function Home({ tickets, loading }) {
+    const openTickets = tickets.filter(t => t.status === "OPEN").length;
+    const resolvedTickets = tickets.filter(t => t.status === "RESOLVED").length;
+    const totalTickets = tickets.length;
 
     return (
         <div>
@@ -18,9 +18,9 @@ export default function Home({ tickets }) {
                     <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Open Tickets</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)'}}>{openTickets}</div>
                 </div>
-                <div className="panel-card" style={{borderLeft: '5px solid var(--danger)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>High Priority</div>
-                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--danger)'}}>{highPriority}</div>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--info)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Total Tickets</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--info)'}}>{totalTickets}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--success)'}}>
                     <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Resolved Today </div>
@@ -38,7 +38,13 @@ export default function Home({ tickets }) {
                     <Link to="/tickets" className="btn-secondary" style={{padding: '8px 15px'}}>View All</Link>
                 </div>
                 
-                <TicketList tickets={tickets.slice(0, 3)} isDashboard={true} /> 
+                {loading ? (
+                    <div style={{textAlign: 'center', padding: '20px', color: 'var(--violet-600)'}}>
+                        Loading tickets...
+                    </div>
+                ) : (
+                    <TicketList tickets={tickets.slice(0, 3)} isDashboard={true} />
+                )} 
             </div>
 
             <div style={{marginTop: '30px'}} className="ticket-grid" >

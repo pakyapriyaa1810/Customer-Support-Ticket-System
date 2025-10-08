@@ -44,6 +44,19 @@ public class TicketService {
         return null;
     }
     
+    public Ticket updateTicket(Long id, Ticket updatedTicket) {
+        Optional<Ticket> optionalTicket = ticketRepository.findById(id);
+        if (optionalTicket.isPresent()) {
+            Ticket ticket = optionalTicket.get();
+            ticket.setTitle(updatedTicket.getTitle());
+            ticket.setDescription(updatedTicket.getDescription());
+            ticket.setCategory(updatedTicket.getCategory());
+            ticket.setStatus(updatedTicket.getStatus());
+            return ticketRepository.save(ticket);
+        }
+        return null;
+    }
+    
     public Ticket addComment(Long id, String comment) {
         Optional<Ticket> optionalTicket = ticketRepository.findById(id);
         if (optionalTicket.isPresent()) {

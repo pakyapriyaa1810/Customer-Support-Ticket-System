@@ -13,8 +13,13 @@ export const createTicket = async (ticket) => {
   return res.data;
 };
 
+export const updateTicket = async (id, ticket) => {
+  const res = await axios.put(`${BASE_URL}/${id}`, ticket);
+  return res.data;
+};
+
 export const updateStatus = async (id, status) => {
-  const res = await axios.put(`${BASE_URL}/${id}/status`, { status });
+  const res = await axios.put(`${BASE_URL}/${id}/status`, status);
   return res.data;
 };
 
