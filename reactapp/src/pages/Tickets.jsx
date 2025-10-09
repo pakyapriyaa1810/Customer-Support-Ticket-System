@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import TicketList from "../components/TicketList";
 import Pagination from "../components/Pagination";
 
-export default function Tickets({ tickets }) {
+export default function Tickets({ tickets, onStatusChange, onDelete }) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -61,7 +61,11 @@ export default function Tickets({ tickets }) {
         </div>
       </div>
 
-      <TicketList tickets={paginatedTickets} />
+      <TicketList 
+        tickets={paginatedTickets} 
+        onStatusChange={onStatusChange}
+        onDelete={onDelete}
+      />
       
       <Pagination 
         currentPage={currentPage}

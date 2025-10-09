@@ -34,6 +34,11 @@ public class TicketController {
         ticketService.deleteTicket(id);
     }
 
+    @PutMapping("/{id}")
+    public Ticket updateTicket(@PathVariable Long id, @RequestBody Ticket ticket) {
+        return ticketService.updateTicket(id, ticket);
+    }
+
     @PutMapping("/{id}/status")
     public Ticket updateTicketStatus(@PathVariable Long id, @RequestBody String status) {
         return ticketService.updateTicketStatus(id, status.replace("\"", ""));

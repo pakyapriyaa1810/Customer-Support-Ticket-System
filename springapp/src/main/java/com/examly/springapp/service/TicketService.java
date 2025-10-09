@@ -16,7 +16,10 @@ public class TicketService {
 
     public Ticket createTicket(Ticket ticket) {
         if (ticket.getStatus() == null) {
-            ticket.setStatus("OPEN");
+            ticket.setStatus("Open");
+        }
+        if (ticket.getAgent() == null) {
+            ticket.setAgent("Unassigned");
         }
         return ticketRepository.save(ticket);
     }
@@ -39,6 +42,21 @@ public class TicketService {
         if (optionalTicket.isPresent()) {
             Ticket ticket = optionalTicket.get();
             ticket.setStatus(status);
+            return ticketRepository.save(ticket);
+        }
+        return null;
+    }
+    
+    public Ticket updateTicket(Long id, Ticket updatedTicket) {
+        Optional<Ticket> optionalTicket = ticketRepository.findById(id);
+        if (optionalTicket.isPresent()) {
+            Ticket ticket = optionalTicket.get();
+            ticket.setTitle(updatedTicket.getTitle());
+            ticket.setCategory(updatedTicket.getCategory());
+            ticket.setDescription(updatedTicket.getDescription());
+            ticket.setPriority(updatedTicket.getPriority());
+            ticket.setStatus(updatedTicket.getStatus());
+            ticket.setAgent(updatedTicket.getAgent());
             return ticketRepository.save(ticket);
         }
         return null;

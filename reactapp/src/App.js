@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import axios from "axios";
+import { getTickets, createTicket, updateStatus, deleteTicket } from "./api";
 import "./main.css";
 
 import Header from "./components/Header";
@@ -17,21 +17,11 @@ import Analytics from "./pages/Analytics";
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn") === "true");
   const [tickets, setTickets] = useState([]);
-  const [backendStatus, setBackendStatus] = useState("");
 
-  // Test backend connection
-  useEffect(() => {
-    axios
-      .get("http://localhost:8080/api/hello")
-      .then((res) => setBackendStatus(res.data))
-      .catch(() => setBackendStatus("Backend connection failed"));
-  }, []);
-
-  // Fetch tickets
   const fetchTickets = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/api/tickets");
-      setTickets(response.data);
+      const data = await getTickets();
+      setTickets(data);
     } catch (error) {
       console.error("Error fetching tickets:", error);
     }
@@ -43,10 +33,32 @@ const App = () => {
 
   const addTicket = async (newTicket) => {
     try {
-      const response = await axios.post("http://localhost:8080/api/tickets", newTicket);
-      setTickets((prevTickets) => [...prevTickets, response.data]);
+      const ticket = await createTicket(newTicket);
+      setTickets(prevTickets => [ticket, ...prevTickets]);
     } catch (error) {
       console.error("Error adding ticket:", error);
+    }
+  };
+
+  const updateTicketStatus = async (id, newStatus) => {
+    try {
+      await updateStatus(id, newStatus);
+      setTickets(prevTickets => 
+        prevTickets.map(ticket => 
+          ticket.id === id ? { ...ticket, status: newStatus } : ticket
+        )
+      );
+    } catch (error) {
+      console.error("Error updating ticket status:", error);
+    }
+  };
+
+  const deleteTicketHandler = async (id) => {
+    try {
+      await deleteTicket(id);
+      setTickets(prevTickets => prevTickets.filter(ticket => ticket.id !== id));
+    } catch (error) {
+      console.error("Error deleting ticket:", error);
     }
   };
 
@@ -71,9 +83,7 @@ const App = () => {
       <div className="app-container">
         <Header isLoggedIn={isLoggedIn} onLogout={handleLogout} />
         <main className="main-content">
-          <p style={{ textAlign: "center", color: "gray" }}>
-            Backend: {backendStatus || "Connecting..."}
-          </p>
+
 
           <Routes>
             <Route path="/" element={isLoggedIn ? <Navigate to="/home" /> : <Landing />} />
@@ -93,7 +103,11 @@ const App = () => {
               path="/tickets"
               element={
                 <ProtectedRoute>
-                  <Tickets tickets={tickets} />
+                  <Tickets 
+                    tickets={tickets} 
+                    onStatusChange={updateTicketStatus}
+                    onDelete={deleteTicketHandler}
+                  />
                 </ProtectedRoute>
               }
             />

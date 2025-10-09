@@ -1,6 +1,7 @@
 package com.examly.springapp.model;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +13,10 @@ public class Ticket {
     private String title;
     private String category;
     private String description;
-    private String status = "OPEN";
+    private String priority = "Medium";
+    private String status = "Open";
+    private String agent = "Unassigned";
+    private LocalDate createdAt = LocalDate.now();
     
     @ElementCollection
     private List<String> comments = new ArrayList<>();
@@ -29,8 +33,17 @@ public class Ticket {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     
+    public String getPriority() { return priority; }
+    public void setPriority(String priority) { this.priority = priority; }
+    
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    
+    public String getAgent() { return agent; }
+    public void setAgent(String agent) { this.agent = agent; }
+    
+    public LocalDate getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDate createdAt) { this.createdAt = createdAt; }
     
     public List<String> getComments() { return comments; }
     public void setComments(List<String> comments) { this.comments = comments; }

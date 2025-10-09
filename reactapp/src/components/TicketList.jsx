@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-export default function TicketList({ tickets, isDashboard = false }) {
+export default function TicketList({ tickets, isDashboard = false, onStatusChange, onDelete }) {
 
   if (!tickets || tickets.length === 0) {
     return (
@@ -12,11 +12,13 @@ export default function TicketList({ tickets, isDashboard = false }) {
   }
 
   const handleDelete = (id) => {
-    alert(`deletion of ticket ID: ${id}`);
+    if (window.confirm('Are you sure you want to delete this ticket?')) {
+      onDelete?.(id);
+    }
   };
 
   const handleStatusChange = (id, newStatus) => {
-    alert(`update of ticket ID ${id} to status: ${newStatus}`);
+    onStatusChange?.(id, newStatus);
   };
 
   return (
@@ -40,6 +42,7 @@ export default function TicketList({ tickets, isDashboard = false }) {
                     value={ticket.status} 
                     onChange={(e) => handleStatusChange(ticket.id, e.target.value)}
                     style={{padding: '8px', width: '150px'}}
+                    disabled={!onStatusChange}
                 >
                     <option value="Open">Open</option>
                     <option value="In-Progress">In Progress</option>
