@@ -47,7 +47,7 @@ const ApiTest = () => {
         Create Test Ticket
       </button>
       
-      {error && <div style={{ color: 'red', margin: '10px 0' }}>[Error - You need to specify the message]</div>}
+      {error && <div style={{ color: 'red', margin: '10px 0' }}>{error}</div>}
       
       <div style={{ marginTop: '20px' }}>
         <h4>Tickets ({tickets.length}):</h4>

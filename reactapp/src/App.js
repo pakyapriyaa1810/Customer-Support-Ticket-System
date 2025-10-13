@@ -7,6 +7,7 @@ import './index.css';
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TicketForm from "./components/TicketForm";
+import ApiTest from "./components/ApiTest";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -91,6 +92,7 @@ const App = () => {
             <Route path="/login" element={<Login onLogin={handleLogin} />} />
             <Route path="/register" element={<Register />} />
             <Route path="/knowledge-base" element={<KnowledgeBase />} />
+            <Route path="/test" element={<ApiTest />} />
 
             <Route
               path="/home"
