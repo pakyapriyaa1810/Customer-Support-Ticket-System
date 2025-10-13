@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { register } from "../api";
 
 export default function Register() {
   const [name, setName] = useState("");
@@ -15,14 +16,19 @@ export default function Register() {
     return "";
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     setErr("");
     const v = validate();
     if (v) { setErr(v); return; }
     
-    alert("Registration successful! Please log in.");
-    navigate("/login");
+    try {
+      await register({ email, password });
+      alert("Registration successful! Please log in.");
+      navigate("/login");
+    } catch (error) {
+      setErr(error.message);
+    }
   }
 
   return (

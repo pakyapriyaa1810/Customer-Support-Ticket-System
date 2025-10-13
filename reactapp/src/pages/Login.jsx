@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { login, setAuthToken } from "../api";
 
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -16,14 +17,22 @@ export default function Login({ onLogin }) {
     return "";
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     setErr("");
     const v = validate();
     if (v) { setErr(v); return; }
     
-    onLogin();
-    navigate("/home");
+    try {
+      const response = await login({ email, password });
+      localStorage.setItem('token', response.token);
+      localStorage.setItem('userEmail', response.email);
+      setAuthToken(response.token);
+      onLogin();
+      navigate("/home");
+    } catch (error) {
+      setErr(error.message);
+    }
   }
 
   return (

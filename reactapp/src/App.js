@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { getTickets, createTicket, updateStatus, deleteTicket } from "./api";
+import { getTickets, createTicket, updateStatus, deleteTicket, setAuthToken } from "./api";
 import './App.css';
 import './index.css';
 
@@ -17,8 +17,16 @@ import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
 
 const App = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn") === "true");
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
   const [tickets, setTickets] = useState([]);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      setAuthToken(token);
+      setIsLoggedIn(true);
+    }
+  }, []);
 
   const fetchTickets = async () => {
     try {
@@ -65,12 +73,13 @@ const App = () => {
   };
 
   const handleLogin = () => {
-    localStorage.setItem("isLoggedIn", "true");
     setIsLoggedIn(true);
   };
 
   const handleLogout = () => {
-    localStorage.setItem("isLoggedIn", "false");
+    localStorage.removeItem('token');
+    localStorage.removeItem('userEmail');
+    setAuthToken(null);
     setIsLoggedIn(false);
   };
 

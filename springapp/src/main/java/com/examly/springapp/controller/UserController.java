@@ -29,18 +29,7 @@ public class UserController {
     public List<UserEntity> getAll() {
         return userService.getAll();
     }
-    @PostMapping("/api/auth/login")
-  public String login(@RequestParam String email,@RequestParam String password){
-    UserEntity user=userService.authenticate(email,password);
-    if(user!=null){
-      String token=JwtUtil.generateToken(user.getEmail());
-      System.out.println("Generated JWT Token: "+token);
-      return "Logged in";
-    }
-    else{
-      return "Invalid";
-    }
-  }
+
 
     
 }

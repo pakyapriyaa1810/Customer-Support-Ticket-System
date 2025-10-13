@@ -12,7 +12,7 @@ public class CorsConfig implements WebMvcConfigurer{
         public void addCorsMappings(CorsRegistry registry)
         {
             registry.addMapping("/**")
-            .allowedOriginPatterns("*")
+            .allowedOriginPatterns("https://8081-adceebcbeffffafdecddbafcaaedcbacadaffcdbc.premiumproject.examly.io", "http://localhost:8081")
             .allowedMethods("GET","POST","PUT","DELETE","OPTIONS")
             .allowedHeaders("*")
             .allowCredentials(true);
