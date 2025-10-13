@@ -3,6 +3,19 @@ import { Link } from "react-router-dom";
 
 export default function KnowledgeBase() {
   const [q, setQ] = useState("");
+  const [expandedFaq, setExpandedFaq] = useState(null);
+  
+  const faqs = [
+    { id: 1, question: "How do I create a new ticket?", answer: "Click 'New Ticket' button, fill in title, description, select priority and department, then submit." },
+    { id: 2, question: "How do I check my ticket status?", answer: "Go to Tickets page to view all your tickets and their current status (Open, In-Progress, Resolved, Closed)." },
+    { id: 3, question: "What are the different user roles?", answer: "USER role can create and view tickets. ADMIN role has full CRUD operations including update status and delete tickets." },
+    { id: 4, question: "How do I reset my password?", answer: "Contact your administrator or use the forgot password link on the login page." },
+    { id: 5, question: "What ticket priorities are available?", answer: "Low, Medium, High, and Critical priorities are available when creating tickets." },
+    { id: 6, question: "How do I add comments to tickets?", answer: "Open a ticket and use the comment section to add updates or additional information." },
+    { id: 7, question: "Who can delete tickets?", answer: "Only users with ADMIN role can delete tickets. Regular users can only create and view." },
+    { id: 8, question: "How do I contact support?", answer: "Create a new ticket with your issue details and our support team will respond based on priority level." }
+  ];
+  
   const articles = [
     { id:1, title:"How to Reset Account Password", excerpt:"A step-by-step guide to securely resetting your password.", category: "Account" },
     { id:2, title:"Understanding Your Invoices", excerpt:"Where to check invoices, payment history, and subscription details.", category: "Billing" },
@@ -34,9 +47,35 @@ export default function KnowledgeBase() {
             </div>
         </div>
 
+        <div className="panel-card" style={{marginBottom: '30px'}}>
+            <h2 style={{margin: '0 0 20px 0', color: 'var(--violet-800)'}}>Quick Answers - FAQ</h2>
+            {faqs.map(faq => (
+                <div key={faq.id} style={{borderBottom: '1px solid #eee', paddingBottom: '15px', marginBottom: '15px'}}>
+                    <div 
+                        onClick={() => setExpandedFaq(expandedFaq === faq.id ? null : faq.id)}
+                        style={{
+                            cursor: 'pointer',
+                            fontWeight: '600',
+                            color: 'var(--violet-700)',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center'
+                        }}
+                    >
+                        {faq.question}
+                        <span style={{fontSize: '1.2rem'}}>{expandedFaq === faq.id ? '−' : '+'}</span>
+                    </div>
+                    {expandedFaq === faq.id && (
+                        <div style={{marginTop: '10px', color: 'var(--text-muted)', lineHeight: '1.5'}}>
+                            {faq.answer}
+                        </div>
+                    )}
+                </div>
+            ))}
+        </div>
+
         <div className="ticket-grid" style={{gap: '15px', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))'}}>
             {filtered.map(a => (
-                // Article card is a panel-card
                 <Link to="#" key={a.id} className="panel-card" style={{textDecoration: 'none', borderLeft: '4px solid #2ecc71'}}>
                     <h3 className="ticket-title" style={{margin: 0}}>{a.title}</h3>
                     <div style={{fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '5px'}}>{a.excerpt}</div>
