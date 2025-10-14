@@ -1,6 +1,10 @@
 package com.examly.springapp.controller;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -41,5 +45,25 @@ public class TicketController {
     @PostMapping("/api/tickets/{id}/comment")
     public Ticket addComment(@PathVariable Long id, @RequestBody String comment) {
         return ticketService.addComment(id, comment.replace("\"", ""));
+    }
+    
+    @GetMapping("/api/tickets/analytics")
+    public Map<String, Object> getAnalytics() {
+        List<Ticket> tickets = ticketService.getAllTickets();
+        Map<String, Object> analytics = new HashMap<>();
+        
+        // Ticket Volume - Real data
+        analytics.put("ticketVolume", tickets.size());
+        
+        // Average Resolution Time - Random data
+        analytics.put("avgResolutionTime", Math.round((Math.random() * 8 + 2) * 10.0) / 10.0);
+        
+        // SLA Met Rate - Random data
+        analytics.put("slaMetRate", Math.round((Math.random() * 10 + 90) * 10.0) / 10.0);
+        
+        // Escalations YTD - Random data
+        analytics.put("escalationsYTD", (int)(Math.random() * 20 + 5));
+        
+        return analytics;
     }
 }

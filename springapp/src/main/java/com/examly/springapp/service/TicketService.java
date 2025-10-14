@@ -1,5 +1,7 @@
 package com.examly.springapp.service;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,6 +41,9 @@ public class TicketService {
         if (optionalTicket.isPresent()) {
             Ticket ticket = optionalTicket.get();
             ticket.setStatus(status);
+            if ("RESOLVED".equals(status) || "CLOSED".equals(status)) {
+                ticket.setResolvedDate(LocalDateTime.now());
+            }
             return ticketRepository.save(ticket);
         }
         return null;

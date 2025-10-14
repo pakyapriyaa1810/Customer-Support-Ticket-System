@@ -113,6 +113,16 @@ export const testConnection = async () => {
   }
 };
 
+// ✅ GET analytics data
+export const getAnalytics = async () => {
+  try {
+    const res = await axios.get(`${BASE_URL}/tickets/analytics`);
+    return res.data;
+  } catch (error) {
+    throw new Error(`Failed to fetch analytics: ${error.message}`);
+  }
+};
+
 // Token management
 export const setAuthToken = (token) => {
   if (token) {
