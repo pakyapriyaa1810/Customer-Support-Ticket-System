@@ -15,6 +15,7 @@ import Home from "./pages/Home";
 import Tickets from "./pages/Tickets";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
+import TicketDetails from "./pages/TicketDetails";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
@@ -56,9 +57,14 @@ const App = () => {
   const updateTicketStatus = async (id, newStatus) => {
     try {
       await updateStatus(id, newStatus);
+      const currentUserEmail = localStorage.getItem('userEmail');
       setTickets(prevTickets => 
         prevTickets.map(ticket => 
-          ticket.id === id ? { ...ticket, status: newStatus } : ticket
+          ticket.id === id ? { 
+            ...ticket, 
+            status: newStatus,
+            agent: userRole === 'Admin' ? currentUserEmail : ticket.agent
+          } : ticket
         )
       );
     } catch (error) {
@@ -143,6 +149,14 @@ const App = () => {
               element={
                 <ProtectedRoute>
                   <Analytics />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tickets/:id"
+              element={
+                <ProtectedRoute>
+                  <TicketDetails />
                 </ProtectedRoute>
               }
             />
