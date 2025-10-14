@@ -106,7 +106,7 @@ const App = () => {
             <Route path="/" element={isLoggedIn ? <Navigate to="/home" /> : <Landing />} />
             <Route path="/login" element={<Login onLogin={handleLogin} />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/knowledge-base" element={<KnowledgeBase />} />
+            <Route path="/knowledge-base" element={<KnowledgeBase userRole={userRole} />} />
             <Route path="/test" element={<ApiTest />} />
 
             <Route

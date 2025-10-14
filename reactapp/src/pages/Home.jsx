@@ -6,6 +6,7 @@ export default function Home({ tickets }) {
     const openTickets = tickets.filter(t => t.status === "Open").length;
     const inProgressTickets = tickets.filter(t => t.status === "In-Progress").length;
     const resolvedTickets = tickets.filter(t => t.status === "Resolved").length;
+    const closedTickets = tickets.filter(t => t.status === "Closed").length;
 
     return (
         <div>
@@ -27,9 +28,9 @@ export default function Home({ tickets }) {
                     <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Resolved Today </div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--success)'}}>{resolvedTickets}</div>
                 </div>
-                <div className="panel-card" style={{borderLeft: '5px solid var(--warning)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>SLA Rate </div>
-                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--warning)'}}>98.5%</div>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--info)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Closed Tickets</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--info)'}}>{closedTickets}</div>
                 </div>
             </div>
 

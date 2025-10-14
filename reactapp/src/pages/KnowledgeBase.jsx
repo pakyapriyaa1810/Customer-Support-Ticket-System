@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-export default function KnowledgeBase() {
+export default function KnowledgeBase({ userRole }) {
   const [q, setQ] = useState("");
   const [expandedFaq, setExpandedFaq] = useState(null);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newQuestion, setNewQuestion] = useState("");
+  const [newAnswer, setNewAnswer] = useState("");
   
-  const faqs = [
+  const [faqs, setFaqs] = useState([
     { id: 1, question: "How do I create a new ticket?", answer: "Click 'New Ticket' button, fill in title, description, select priority and department, then submit." },
     { id: 2, question: "How do I check my ticket status?", answer: "Go to Tickets page to view all your tickets and their current status (Open, In-Progress, Resolved, Closed)." },
     { id: 3, question: "What are the different user roles?", answer: "USER role can create and view tickets. ADMIN role has full CRUD operations including update status and delete tickets." },
@@ -14,7 +17,22 @@ export default function KnowledgeBase() {
     { id: 6, question: "How do I add comments to tickets?", answer: "Open a ticket and use the comment section to add updates or additional information." },
     { id: 7, question: "Who can delete tickets?", answer: "Only users with ADMIN role can delete tickets. Regular users can only create and view." },
     { id: 8, question: "How do I contact support?", answer: "Create a new ticket with your issue details and our support team will respond based on priority level." }
-  ];
+  ]);
+
+  const handleAddFaq = (e) => {
+    e.preventDefault();
+    if (newQuestion.trim() && newAnswer.trim()) {
+      const newFaq = {
+        id: Math.max(...faqs.map(f => f.id)) + 1,
+        question: newQuestion.trim(),
+        answer: newAnswer.trim()
+      };
+      setFaqs([...faqs, newFaq]);
+      setNewQuestion("");
+      setNewAnswer("");
+      setShowAddForm(false);
+    }
+  };
   
   const articles = [
     { id:1, title:"How to Reset Account Password", excerpt:"A step-by-step guide to securely resetting your password.", category: "Account" },
@@ -48,7 +66,43 @@ export default function KnowledgeBase() {
         </div>
 
         <div className="panel-card" style={{marginBottom: '30px'}}>
-            <h2 style={{margin: '0 0 20px 0', color: 'var(--violet-800)'}}>Quick Answers - FAQ</h2>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px'}}>
+                <h2 style={{margin: 0, color: 'var(--violet-800)'}}>Quick Answers - FAQ</h2>
+                {userRole === 'Admin' && (
+                    <button 
+                        className="btn-primary" 
+                        onClick={() => setShowAddForm(!showAddForm)}
+                        style={{padding: '8px 15px'}}
+                    >
+                        {showAddForm ? 'Cancel' : 'Add FAQ'}
+                    </button>
+                )}
+            </div>
+            
+            {showAddForm && userRole === 'Admin' && (
+                <form onSubmit={handleAddFaq} style={{marginBottom: '20px', padding: '15px', backgroundColor: '#f8f9fa', borderRadius: '5px'}}>
+                    <div style={{marginBottom: '15px'}}>
+                        <input
+                            className="form-input"
+                            placeholder="Enter question..."
+                            value={newQuestion}
+                            onChange={(e) => setNewQuestion(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div style={{marginBottom: '15px'}}>
+                        <textarea
+                            className="form-input"
+                            placeholder="Enter answer..."
+                            value={newAnswer}
+                            onChange={(e) => setNewAnswer(e.target.value)}
+                            rows="3"
+                            required
+                        />
+                    </div>
+                    <button type="submit" className="btn-primary" style={{marginRight: '10px'}}>Add FAQ</button>
+                </form>
+            )}
             {faqs.map(faq => (
                 <div key={faq.id} style={{borderBottom: '1px solid #eee', paddingBottom: '15px', marginBottom: '15px'}}>
                     <div 
