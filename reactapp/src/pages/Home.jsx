@@ -4,7 +4,7 @@ import TicketList from '../components/TicketList';
 
 export default function Home({ tickets }) {
     const openTickets = tickets.filter(t => t.status === "Open").length;
-    const highPriority = tickets.filter(t => t.priority === "High" || t.priority === "Critical").length;
+    const inProgressTickets = tickets.filter(t => t.status === "In-Progress").length;
     const resolvedTickets = tickets.filter(t => t.status === "Resolved").length;
 
     return (
@@ -18,9 +18,9 @@ export default function Home({ tickets }) {
                     <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>Open Tickets</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)'}}>{openTickets}</div>
                 </div>
-                <div className="panel-card" style={{borderLeft: '5px solid var(--danger)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>High Priority</div>
-                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--danger)'}}>{highPriority}</div>
+                <div className="panel-card" style={{borderLeft: '5px solid var(--warning)'}}>
+                    <div style={{fontSize: '1rem', color: 'var(--violet-600)'}}>In Progress</div>
+                    <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--warning)'}}>{inProgressTickets}</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--success)'}}>
 

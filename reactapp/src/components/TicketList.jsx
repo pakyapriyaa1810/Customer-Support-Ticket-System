@@ -37,7 +37,7 @@ export default function TicketList({ tickets, isDashboard = false, onStatusChang
           </div>
 
           <div style={{ fontSize: '0.9rem', color: 'var(--violet-600)', marginBottom: '10px' }}>
-            ID: {ticket.id} | Priority: {ticket.priority} | Agent: {ticket.agent}
+            ID: {ticket.id} | Category: {ticket.category || 'General'}
           </div>
 
           {/* Hide actions on dashboard view */}
