@@ -7,10 +7,10 @@ export default function Landing() {
     return (
         <div className="main-content" style={{textAlign: 'center', padding: '100px 20px'}}>
             <h1 style={{fontSize: '4rem', fontWeight: 900, color: 'var(--violet-800)', margin: '0 0 15px'}}>
-                Expert Customer Support
+                Customer Support Ticket System
             </h1>
             <p style={{fontSize: '1.5rem', color: 'var(--violet-600)', maxWidth: '800px', margin: '0 auto 40px'}}>
-                Resolve issues faster, empower your team, and track everything with our professional, cloud-based ticket system.
+                Raise Tickets easily, Resolve issues faster.
             </p>
             <div style={{display: 'flex', justifyContent: 'center', gap: '20px'}}>
                 <button 
@@ -34,7 +34,7 @@ export default function Landing() {
                     <div className='panel-card'>
 
                         <div style={{fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)'}}>Fast Resolution</div>
-                        <div style={{marginTop: '5px', color: 'var(--violet-600)'}}>Automated routing and SLA tracking ensures timely responses.</div>
+                        <div style={{marginTop: '5px', color: 'var(--violet-600)'}}>Easy Ticket raising and resolving ensures timely responses.</div>
                     </div>
                     <div className='panel-card'>
                         <div style={{fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)'}}>Centralized Data</div>
