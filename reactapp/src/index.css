@@ -1,18 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
-    --primary: #c8b5e3;      /* Pastel Violet */
-    --primary-dark: #7c3aed; /* Deep Violet */
-    --bg-main: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); /* Violet background */
-    --text-dark: #581c87;    /* Deep Violet Text */
-    --text-muted: #9333ea;   /* Violet Muted Text */
-    --card-shadow: 0 10px 30px rgba(88, 28, 135, 0.08);
-
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.9);
+    /* Pastel Violet Shades (50%) */
+    --pastel-violet-100: #f3e8ff;
+    --pastel-violet-200: #e9d5ff;
+    --pastel-violet-300: #d8b4fe;
+    --pastel-violet-400: #c084fc;
+    
+    /* Deep Violet Shades (50%) */
+    --deep-violet-500: #a855f7;
+    --deep-violet-600: #9333ea;
+    --deep-violet-700: #7c3aed;
+    --deep-violet-800: #6b21a8;
+    --deep-violet-900: #581c87;
+    
+    /* Main Variables */
+    --primary: var(--pastel-violet-300);
+    --primary-dark: var(--deep-violet-700);
+    --bg-main: linear-gradient(135deg, var(--pastel-violet-100) 0%, var(--pastel-violet-200) 100%);
+    --text-dark: var(--deep-violet-900);
+    --text-muted: var(--deep-violet-600);
+    --card-shadow: 0 10px 30px rgba(88, 28, 135, 0.12);
+    
+    --glass-bg: rgba(248, 250, 252, 0.8);
+    --glass-border: rgba(233, 213, 255, 0.6);
     --radius: 14px;
     --max-w: 1200px;
-
+    
     font-family: 'Inter', sans-serif;
 }
 
@@ -51,11 +65,11 @@ body {
 
 /* --- Header (Navbar) --- */
 .header-nav {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--glass-border);
+    background: linear-gradient(90deg, var(--pastel-violet-100), var(--deep-violet-700));
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid var(--pastel-violet-300);
     padding: 15px 40px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(88, 28, 135, 0.15);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -67,8 +81,9 @@ body {
 .brand-title {
     font-size: 1.6rem;
     font-weight: 800;
-    color: var(--text-dark);
+    color: white;
     text-decoration: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
 .nav-links {
@@ -78,43 +93,46 @@ body {
 }
 
 .nav-link {
-    color: var(--text-dark);
+    color: white;
     text-decoration: none;
     font-weight: 600;
     padding: 8px 12px;
     border-radius: 8px;
     transition: all 0.2s;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 
 .nav-link:hover, .nav-link.active {
-    background: rgba(147, 51, 234, 0.1);
-    color: var(--primary-dark);
+    background: var(--pastel-violet-300);
+    color: var(--deep-violet-900);
+    text-shadow: none;
 }
 
 /* --- Footer --- */
 .footer {
-    background-color: #f3e8ff;
-    color: var(--text-muted);
+    background: linear-gradient(90deg, var(--deep-violet-800), var(--pastel-violet-200));
+    color: white;
     text-align: center;
     padding: 20px 0;
     font-size: 0.9rem;
     margin-top: auto;
-    border-top: 1px solid #e9d5ff;
+    border-top: 2px solid var(--pastel-violet-300);
 }
 
 /* --- Cards/Panels (Glassmorphic) --- */
 .panel-card {
-    background: var(--glass-bg);
+    background: linear-gradient(135deg, var(--glass-bg), var(--pastel-violet-100));
     border-radius: var(--radius);
     padding: 25px;
     box-shadow: var(--card-shadow);
-    border: 1px solid var(--glass-border);
-    transition: transform 0.3s;
+    border: 2px solid var(--pastel-violet-200);
+    transition: all 0.3s;
 }
 
 .panel-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(88, 28, 135, 0.2);
+    border-color: var(--deep-violet-600);
 }
 
 /* --- Forms & Buttons (Consistent with original colors) --- */
@@ -152,36 +170,40 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--primary);
+    background: linear-gradient(135deg, var(--deep-violet-600), var(--deep-violet-800));
     color: white;
     border: none;
     padding: 12px 20px;
     font-size: 1.1rem;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
+    transition: all 0.3s;
     font-weight: 600;
+    box-shadow: 0 4px 15px rgba(88, 28, 135, 0.3);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-dark);
-    transform: translateY(-1px);
+    background: linear-gradient(135deg, var(--pastel-violet-400), var(--deep-violet-600));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(88, 28, 135, 0.4);
 }
 
 .btn-secondary {
-    background: none;
-    border: 1px solid var(--text-muted);
-    color: var(--text-muted);
+    background: linear-gradient(135deg, var(--pastel-violet-200), var(--pastel-violet-300));
+    border: 2px solid var(--deep-violet-600);
+    color: var(--deep-violet-800);
     padding: 10px 15px;
     font-size: 1rem;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s;
+    font-weight: 600;
 }
 
 .btn-secondary:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--deep-violet-600), var(--deep-violet-700));
+    color: white;
+    transform: translateY(-1px);
 }
 
 /* --- Ticket Specific Styles --- */
@@ -203,10 +225,10 @@ body {
     font-weight: 600;
     white-space: nowrap;
 }
-.status-Open { background-color: #e9d5ff; color: #7c3aed; }
-.status-In-Progress { background-color: #ddd6fe; color: #9333ea; }
-.status-Resolved { background-color: #c8b5e3; color: #6b21a8; }
-.status-Closed { background-color: #f3e8ff; color: #d946ef; }
+.status-Open { background: linear-gradient(135deg, var(--pastel-violet-200), var(--pastel-violet-300)); color: var(--deep-violet-800); }
+.status-In-Progress { background: linear-gradient(135deg, var(--deep-violet-600), var(--deep-violet-700)); color: white; }
+.status-Resolved { background: linear-gradient(135deg, var(--pastel-violet-300), var(--pastel-violet-400)); color: var(--deep-violet-900); }
+.status-Closed { background: linear-gradient(135deg, var(--deep-violet-700), var(--deep-violet-800)); color: white; }
 
 /* --- Responsive Adjustments --- */
 @media (max-width: 768px) {

@@ -1,13 +1,25 @@
 :root{
-  --bg: #faf5ff;
-  --panel: #ffffff;
-  --muted: #7c3aed;
-  --accent: #9333ea;
-  --accent-600: #7c3aed;
-  --danger: #d946ef;
-  --glass: rgba(255,255,255,0.6);
-  --shadow: 0 6px 20px rgba(147,51,234,0.08);
-  --radius: 10px;
+  /* Pastel Violet Shades */
+  --pastel-violet-100: #f3e8ff;
+  --pastel-violet-200: #e9d5ff;
+  --pastel-violet-300: #d8b4fe;
+  --pastel-violet-400: #c084fc;
+  
+  /* Deep Violet Shades */
+  --deep-violet-600: #9333ea;
+  --deep-violet-700: #7c3aed;
+  --deep-violet-800: #6b21a8;
+  --deep-violet-900: #581c87;
+  
+  --bg: linear-gradient(135deg, var(--pastel-violet-100), var(--pastel-violet-200));
+  --panel: linear-gradient(135deg, rgba(255,255,255,0.9), var(--pastel-violet-100));
+  --muted: var(--deep-violet-700);
+  --accent: var(--deep-violet-600);
+  --accent-600: var(--deep-violet-700);
+  --danger: var(--deep-violet-800);
+  --glass: rgba(248,250,252,0.8);
+  --shadow: 0 8px 25px rgba(88,28,135,0.15);
+  --radius: 12px;
   --max-width: 1200px;
   --nav-width: 260px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
@@ -18,9 +30,10 @@
 body {
   margin: 0;
   background: var(--bg);
-  color: #581c87;
+  color: var(--deep-violet-900);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
 }
 
 /* App shell */
@@ -35,10 +48,10 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(90deg, var(--panel), var(--glass));
+  background: linear-gradient(90deg, var(--deep-violet-700), var(--pastel-violet-200));
   padding: 14px 28px;
-  border-bottom: 1px solid rgba(15,23,42,0.04);
-  box-shadow: 0 1px 0 rgba(2,6,23,0.03);
+  border-bottom: 2px solid var(--pastel-violet-300);
+  box-shadow: var(--shadow);
 }
 .brand {
   display: flex;
@@ -48,8 +61,8 @@ body {
 .brand .logo {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-600));
-  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pastel-violet-300), var(--deep-violet-600));
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
   color: #fff;
@@ -65,10 +78,12 @@ body {
 .brand .title .name {
   font-weight: 700;
   letter-spacing: -0.2px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 .brand .title .tag {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--pastel-violet-200);
 }
 
 /* header actions */
@@ -78,13 +93,13 @@ body {
   gap: 12px;
 }
 .header .search {
-  background: #fff;
+  background: linear-gradient(135deg, var(--pastel-violet-100), rgba(255,255,255,0.9));
   border-radius: 999px;
   padding: 8px 12px;
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(88,28,135,0.06);
+  border: 2px solid var(--pastel-violet-300);
   width: 380px;
 }
 .header .search input {
@@ -107,7 +122,7 @@ body {
   box-shadow: 0 6px 18px rgba(2,6,23,0.06);
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.username { font-size: 14px; font-weight: 600; color: #581c87; }
+.username { font-size: 14px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
 
 
 
@@ -128,7 +143,7 @@ body {
   border-radius: var(--radius);
   padding: 18px;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(2,6,23,0.03);
+  border: 2px solid var(--pastel-violet-200);
   height: calc(100vh - 160px);
   position: sticky;
   top: 80px;
@@ -140,8 +155,13 @@ body {
   align-items: center;
   padding: 10px 12px;
   border-radius: 8px;
-  color: #581c87;
+  color: var(--deep-violet-800);
   text-decoration: none;
   font-weight: 600;
+  transition: all 0.3s;
 }
-.nav-list a:hover { background: rgba(147,51,234,0.06); color: var(--accent-600); }
+.nav-list a:hover { 
+  background: linear-gradient(135deg, var(--pastel-violet-200), var(--pastel-violet-300)); 
+  color: var(--deep-violet-900);
+  transform: translateX(4px);
+}
