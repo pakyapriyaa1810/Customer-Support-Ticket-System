@@ -55,7 +55,7 @@ export default function Analytics() {
             {/* Metric Summary Cards */}
             <div className="ticket-grid" style={{marginBottom: '30px', gridTemplateColumns: 'repeat(4, 1fr)', gap: '25px'}}>
                 <div className="panel-card" style={{borderLeft: '5px solid var(--primary)'}}>
-                    <div style={{fontSize: '1rem', color: 'var(--text-muted)'}}>Ticket Volume (Q3)</div>
+                    <div style={{fontSize: '1rem', color: 'var(--text-muted)'}}>Ticket Volume</div>
                     <div style={{fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)'}}>1,250</div>
                 </div>
                 <div className="panel-card" style={{borderLeft: '5px solid #2ecc71'}}>

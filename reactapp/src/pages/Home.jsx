@@ -35,7 +35,7 @@ export default function Home({ tickets }) {
 
             <div className="panel-card">
                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px'}}>
-                    <h3 style={{marginTop: 0, fontWeight: 700}}>Recent Open Tickets</h3>
+                    <h3 style={{marginTop: 0, fontWeight: 700}}>Recent Tickets</h3>
                     <Link to="/tickets" className="btn-secondary" style={{padding: '8px 15px'}}>View All</Link>
                 </div>
                 
