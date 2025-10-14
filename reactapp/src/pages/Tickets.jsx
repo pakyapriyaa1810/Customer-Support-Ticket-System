@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import TicketList from "../components/TicketList";
 import Pagination from "../components/Pagination";
 
-export default function Tickets({ tickets, onStatusChange, onDelete }) {
+export default function Tickets({ tickets, onStatusChange, onDelete, userRole }) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [sortBy, setSortBy] = useState("id");
@@ -103,6 +103,7 @@ export default function Tickets({ tickets, onStatusChange, onDelete }) {
         tickets={paginatedTickets} 
         onStatusChange={onStatusChange}
         onDelete={onDelete}
+        userRole={userRole}
       />
       
       <Pagination 

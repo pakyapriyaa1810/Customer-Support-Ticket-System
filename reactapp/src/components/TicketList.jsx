@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-export default function TicketList({ tickets, isDashboard = false, onStatusChange, onDelete }) {
+export default function TicketList({ tickets, isDashboard = false, onStatusChange, onDelete, userRole = "User" }) {
 
   if (!tickets || tickets.length === 0) {
     return (
@@ -54,30 +54,34 @@ export default function TicketList({ tickets, isDashboard = false, onStatusChang
                 paddingTop: '10px',
               }}
             >
-              <select
-                className="form-select"
-                value={ticket.status}
-                onChange={(e) => handleStatusChange(ticket.id, e.target.value)}
-                style={{ padding: '8px', width: '150px' }}
-                disabled={!onStatusChange}
-              >
-                <option value="Open">Open</option>
-                <option value="In-Progress">In Progress</option>
-                <option value="Resolved">Resolved</option>
-                <option value="Closed">Closed</option>
-              </select>
+              {userRole === "Admin" && (
+                <select
+                  className="form-select"
+                  value={ticket.status}
+                  onChange={(e) => handleStatusChange(ticket.id, e.target.value)}
+                  style={{ padding: '8px', width: '150px' }}
+                  disabled={!onStatusChange}
+                >
+                  <option value="Open">Open</option>
+                  <option value="In-Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              )}
 
               <Link to={`/tickets/${ticket.id}`} className="btn-secondary" style={{ padding: '8px 12px' }}>
                 View Details
               </Link>
 
-              <button
-                className="btn-secondary"
-                onClick={() => handleDelete(ticket.id)}
-                style={{ color: 'var(--danger)', border: 'none' }}
-              >
-                Delete
-              </button>
+              {userRole === "Admin" && (
+                <button
+                  className="btn-secondary"
+                  onClick={() => handleDelete(ticket.id)}
+                  style={{ color: 'var(--danger)', border: 'none' }}
+                >
+                  Delete
+                </button>
+              )}
             </div>
           )}
         </div>

@@ -5,6 +5,7 @@ import { login, setAuthToken } from "../api";
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("User");
   const [err, setErr] = useState("");
   const navigate = useNavigate();
 
@@ -24,9 +25,10 @@ export default function Login({ onLogin }) {
     if (v) { setErr(v); return; }
     
     try {
-      const response = await login({ email, password });
+      const response = await login({ email, password, role });
       localStorage.setItem('token', response.token);
       localStorage.setItem('userEmail', response.email);
+      localStorage.setItem('userRole', role);
       setAuthToken(response.token);
       onLogin();
       navigate("/home");
@@ -61,6 +63,18 @@ export default function Login({ onLogin }) {
             onChange={(e) => setPassword(e.target.value)} 
             placeholder="Enter Password here" 
           />
+        </div>
+
+        <div className="form-group">
+          <label>Role</label>
+          <select 
+            className="form-select" 
+            value={role} 
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
         </div>
 
         {err && <div style={{color: 'var(--danger)', fontSize: '0.9rem', marginBottom: '10px', textAlign: 'center'}}>{err}</div>}

@@ -6,6 +6,7 @@ export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("User");
   const [err, setErr] = useState("");
   const navigate = useNavigate();
 
@@ -23,7 +24,8 @@ export default function Register() {
     if (v) { setErr(v); return; }
     
     try {
-      await register({ email, password });
+      await register({ email, password, role });
+      localStorage.setItem('userRole', role);
       alert("Registration successful! Please log in.");
       navigate("/login");
     } catch (error) {
@@ -67,6 +69,18 @@ export default function Register() {
             onChange={(e) => setPassword(e.target.value)} 
             placeholder="Choose a strong password" 
           />
+        </div>
+
+        <div className="form-group">
+          <label>Role</label>
+          <select 
+            className="form-select" 
+            value={role} 
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
         </div>
 
 

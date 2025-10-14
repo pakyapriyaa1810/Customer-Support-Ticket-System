@@ -18,13 +18,16 @@ import Analytics from "./pages/Analytics";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+  const [userRole, setUserRole] = useState(localStorage.getItem("userRole") || "User");
   const [tickets, setTickets] = useState([]);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
+    const role = localStorage.getItem('userRole');
     if (token) {
       setAuthToken(token);
       setIsLoggedIn(true);
+      setUserRole(role || "User");
     }
   }, []);
 
@@ -74,13 +77,16 @@ const App = () => {
 
   const handleLogin = () => {
     setIsLoggedIn(true);
+    setUserRole(localStorage.getItem('userRole') || "User");
   };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('userEmail');
+    localStorage.removeItem('userRole');
     setAuthToken(null);
     setIsLoggedIn(false);
+    setUserRole("User");
   };
 
   const ProtectedRoute = ({ children }) => {
@@ -119,6 +125,7 @@ const App = () => {
                     tickets={tickets} 
                     onStatusChange={updateTicketStatus}
                     onDelete={deleteTicketHandler}
+                    userRole={userRole}
                   />
                 </ProtectedRoute>
               }
