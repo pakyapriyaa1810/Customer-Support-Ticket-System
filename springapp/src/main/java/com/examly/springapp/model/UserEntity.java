@@ -1,8 +1,6 @@
 package com.examly.springapp.model;
 
 import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -15,8 +13,6 @@ public class UserEntity {
     private String email;
     private String password;
     
-    @Enumerated(EnumType.STRING)
-    private Role role = Role.USER;
     public Long getId() {
         return id;
     }
@@ -36,21 +32,11 @@ public class UserEntity {
         this.password = password;
     }
     
-    public Role getRole() {
-        return role;
-    }
-    
-    public void setRole(Role role) {
-        this.role = role;
-    }
-    public UserEntity(Long id, String email, String password, Role role) {
+    public UserEntity(Long id, String email, String password) {
         this.id = id;
         this.email = email;
         this.password = password;
-        this.role = role;
     }
     public UserEntity() {
     }
-
-    
 }
