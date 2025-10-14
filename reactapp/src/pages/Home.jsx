@@ -40,7 +40,7 @@ export default function Home({ tickets }) {
                     <Link to="/tickets" className="btn-secondary" style={{padding: '8px 15px'}}>View All</Link>
                 </div>
                 
-                <TicketList tickets={tickets.slice(0, 3)} isDashboard={true} /> 
+                <TicketList tickets={tickets.sort((a, b) => b.id - a.id).slice(0, 3)} isDashboard={true} /> 
             </div>
 
             <div style={{marginTop: '30px'}} className="ticket-grid" >
