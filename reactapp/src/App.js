@@ -16,6 +16,7 @@ import Tickets from "./pages/Tickets";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
 import TicketDetails from "./pages/TicketDetails";
+import ChatBox from "./components/ChatBox";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
@@ -165,6 +166,7 @@ const App = () => {
           </Routes>
         </main>
         <Footer />
+        {isLoggedIn && userRole !== 'ADMIN' && <ChatBox />}
       </div>
     </BrowserRouter>
   );
